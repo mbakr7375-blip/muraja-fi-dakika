@@ -2,6 +2,7 @@
    Study aids only: streaks, XP and quizzes are kept on this device (localStorage). */
 (function () {
   'use strict';
+  var HubIcons = window.HubIcons;
 
   var KEY = 'muraja-dakika-v1';
   var DEFAULTS = {
@@ -105,6 +106,12 @@
     if (text !== undefined && text !== null) n.textContent = text;
     return n;
   }
+  function iconHead(tag, icon, text, cls) {
+    var e = el(tag, cls || '');
+    if (icon) HubIcons.put(e, icon);
+    e.appendChild(document.createTextNode(icon ? ' ' + text : text));
+    return e;
+  }
   function clear() { view.textContent = ''; stopObserver(); }
 
   function fetchText(url) {
@@ -154,7 +161,39 @@
   }
 
   // ---------- data ----------
+  function applyTheme(t) {
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    else document.documentElement.removeAttribute('data-theme');
+  }
+  function currentTheme() {
+    var t = document.documentElement.getAttribute('data-theme');
+    if (t) return t;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  function bindTheme() {
+    var btn = document.getElementById('theme');
+    if (!btn) return;
+    var saved = null;
+    try { saved = localStorage.getItem('muraja-theme'); } catch (e) { saved = null; }
+    applyTheme(saved);
+    function paint() {
+      btn.textContent = '';
+      var dark = currentTheme() === 'dark';
+      btn.appendChild(HubIcons.svg(dark ? 'sun' : 'moon', 'ico'));
+      btn.setAttribute('aria-label', dark ? 'الوضع الفاتح' : 'الوضع الليلي');
+      btn.title = dark ? 'الوضع الفاتح' : 'الوضع الليلي';
+    }
+    btn.addEventListener('click', function () {
+      var next = currentTheme() === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem('muraja-theme', next); } catch (e) { /* private mode */ }
+      paint();
+    });
+    paint();
+  }
+
   function init() {
+    bindTheme();
     var quizzesP = fetchText('content/quizzes.json').then(function (t) {
       return JSON.parse(t);
     }).catch(function () { return { cards: {} }; });
@@ -198,11 +237,12 @@
   function buildTabs() {
     tabs.textContent = '';
     M.sections.forEach(function (sec) {
+      if (sec.tab === false) return;
       var b = el('button', 'tab');
       b.type = 'button';
       b.dataset.route = sec.route;
       b.dataset.sec = sec.id;
-      b.appendChild(el('span', 'ic', sec.icon));
+      b.appendChild(HubIcons.put(el('span', 'ic'), sec.icon));
       b.appendChild(el('span', 'lb', sec.label));
       b.addEventListener('click', function () { location.hash = sec.route; });
       tabs.appendChild(b);
@@ -212,16 +252,18 @@
   function route() {
     var parts = location.hash.replace(/^#\/?/, '').split('/');
     var sec = parts[0] || 'road';
+    var tabSec = ['cards', 'reels', 'dg', 'gloss', 'lib'].indexOf(sec) >= 0 ? 'lib' : sec;
     var arg = parts.slice(1).join('/');
     var t = document.querySelectorAll('.tab');
     for (var i = 0; i < t.length; i++) {
-      t[i].setAttribute('aria-current', t[i].dataset.sec === sec ? 'page' : 'false');
-      if (t[i].dataset.sec === sec) t[i].scrollIntoView({ inline: 'nearest', block: 'nearest' });
+      t[i].setAttribute('aria-current', t[i].dataset.sec === tabSec ? 'page' : 'false');
+      if (t[i].dataset.sec === tabSec) t[i].scrollIntoView({ inline: 'nearest', block: 'nearest' });
     }
     window.scrollTo(0, 0);
     clear();
     if (!M) return;
     if (sec === 'lessons') return renderLessons(arg);
+    if (sec === 'lib') return renderLib();
     if (sec === 'cards') return renderDeck(arg);
     if (sec === 'reels') return renderReels(arg);
     if (sec === 'dg') return renderDiagrams(arg);
@@ -242,10 +284,10 @@
     return '#/road';
   }
   function titleFor(id) {
-    if (STAGES[id]) return STAGES[id].icon + ' محطة ' + STAGES[id].n + ': ' + STAGES[id].title;
+    if (STAGES[id]) return 'محطة ' + STAGES[id].n + ': ' + STAGES[id].title;
     var it = ITEMS[id];
     if (!it) return id;
-    return it.icon + ' ' + shortTitle(it);
+    return shortTitle(it);
   }
   function shortTitle(it) {
     if (it.type === 'card') {
@@ -431,6 +473,21 @@
   }
 
   // ---------- roadmap (home) ----------
+  var NODE_COLORS = ['gold', 'violet', 'coral', 'sky', 'accent', 'info'];
+  var HERO_SVG = '<svg viewBox="0 0 320 120" role="img" aria-label="طريق صاعد لعلامة الوصول"><defs><linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="var(--sky)"/><stop offset="1" stop-color="var(--accent)"/></linearGradient></defs><path d="M0 100 Q80 60 160 84 T320 40 L320 120 L0 120 Z" fill="url(#hg)" opacity=".35"/><path d="M30 110 Q120 70 200 90 T300 58" fill="none" stroke="var(--gold)" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 12"/><circle cx="300" cy="34" r="16" fill="var(--gold)"/><path d="M296 26 v18 M296 26 l12 4 -12 4" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function stageLessons(st) { return lessonItems().filter(function (it) { return it.stage === st.id; }); }
+  function stageUnlocked(i) {
+    if (i === 0) return true;
+    var prev = M.stages[i - 1];
+    var les = stageLessons(prev);
+    return les.length === 0 || les.every(function (it) { return S.done[it.id]; });
+  }
+  function stageSeen(st) {
+    var seen = 0;
+    st.links.forEach(function (id) { if (S.done[id]) seen++; });
+    return { seen: seen, pct: st.links.length ? Math.round(seen / st.links.length * 100) : 0 };
+  }
+  var selStage = null;
   function renderRoad() {
     var cont = continueButton();
     if (cont) {
@@ -440,29 +497,173 @@
     }
     var ch = challengeBox();
     if (ch) view.appendChild(ch);
-
+    var hero = el('div', 'hero');
+    hero.innerHTML = HERO_SVG;
+    view.appendChild(hero);
     view.appendChild(el('h2', 'page-title', 'الطريق من أول الشغل للتقرير'));
-    view.appendChild(el('p', 'muted', 'ست محطات بالترتيب. الدايرة بتقول قد إيه شفت في كل محطة. اضغط على أي حاجة تحت المحطة عشان تفتحها.'));
-    M.stages.forEach(function (st) {
-      var seen = 0;
-      st.links.forEach(function (id) { if (S.done[id]) seen++; });
-      var pct = st.links.length ? Math.round(seen / st.links.length * 100) : 0;
-      var card = el('div', 'rm-stage' + (seen && seen === st.links.length ? ' done' : ''));
-      card.appendChild(ringFor(pct, String(st.n)));
-      var body = el('div');
-      body.appendChild(el('h3', '', st.icon + ' ' + st.title));
-      body.appendChild(el('p', '', st.desc));
-      body.appendChild(el('p', 'out', 'الناتج: ' + st.out));
-      body.appendChild(el('p', 'prog', 'شفت ' + seen + ' من ' + st.links.length + ' حاجة هنا (' + pct + '%)'));
-      var list = el('div', 'list');
-      st.links.forEach(function (id) { list.appendChild(linkChip(id, ITEMS[id] && ITEMS[id].type === 'card' ? 'std' : '')); });
-      body.appendChild(list);
-      card.appendChild(body);
-      view.appendChild(card);
+    view.appendChild(el('p', 'muted', 'ست محطات بالترتيب. المحطة اللي بعدها بتتفتح لما تخلص دروس اللي قبلها. اضغط على أي محطة عشان تشوف تفاصيلها.'));
+
+    var n = M.stages.length;
+    var H = n * 150 + 40;
+    var trail = el('div', 'trail');
+    trail.style.height = H + 'px';
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'trail-svg');
+    svg.setAttribute('viewBox', '0 0 100 ' + H);
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.setAttribute('aria-hidden', 'true');
+    var pts = M.stages.map(function (st, i) { return { x: i % 2 === 0 ? 25 : 75, y: 75 + i * 150 }; });
+    var d = 'M ' + pts[0].x + ' ' + pts[0].y;
+    for (var i = 1; i < pts.length; i++) {
+      var a = pts[i - 1], b2 = pts[i];
+      d += ' C ' + a.x + ' ' + (a.y + 75) + ' ' + b2.x + ' ' + (b2.y - 75) + ' ' + b2.x + ' ' + b2.y;
+    }
+    var base = document.createElementNS(NS, 'path');
+    base.setAttribute('d', d);
+    base.setAttribute('class', 'trail-base');
+    var prog = document.createElementNS(NS, 'path');
+    prog.setAttribute('d', d);
+    prog.setAttribute('class', 'trail-done');
+    svg.appendChild(base);
+    svg.appendChild(prog);
+    trail.appendChild(svg);
+
+    if (!selStage) {
+      var pick = 0;
+      for (var k = 0; k < n; k++) {
+        if (stageUnlocked(k) && stageSeen(M.stages[k]).pct < 100) { pick = k; break; }
+      }
+      selStage = M.stages[pick].id;
+    }
+    M.stages.forEach(function (st, i) {
+      var open = stageUnlocked(i);
+      var sv = stageSeen(st);
+      var pos = pts[i];
+      var left = pos.x;
+      var node = el('button', 'node c-' + NODE_COLORS[i % NODE_COLORS.length] + (open ? '' : ' locked') + (sv.pct === 100 ? ' done' : '') + (selStage === st.id ? ' sel' : ''));
+      node.type = 'button';
+      node.style.left = left + '%';
+      node.style.top = (pos.y) + 'px';
+      node.setAttribute('aria-label', 'محطة ' + st.n + ': ' + st.title + (open ? '' : ' (مقفولة)'));
+      node.appendChild(HubIcons.put(el('span', 'node-ic'), open ? (sv.pct === 100 ? 'circle-check-big' : st.icon) : 'lock'));
+      node.addEventListener('click', function () { selStage = st.id; renderRoadDetail(); markSel(); });
+      trail.appendChild(node);
+      var lab = el('div', 'node-label' + (i % 2 === 0 ? ' right' : ' left'));
+      lab.style.top = (pos.y - 16) + 'px';
+      if (i % 2 === 0) lab.style.left = 'calc(' + left + '% + 46px)';
+      else lab.style.right = 'calc(' + (100 - left) + '% + 46px)';
+      lab.appendChild(el('b', '', 'محطة ' + st.n));
+      lab.appendChild(el('span', 'small', st.title));
+      lab.appendChild(el('span', 'small muted', open ? (sv.pct + '%') : 'مقفولة'));
+      trail.appendChild(lab);
     });
-    view.appendChild(el('p', 'muted', 'المعايير اللي مش في المحطات دي موجودة في الكروت.'));
+    view.appendChild(trail);
+    var detail = el('div', 'road-detail');
+    detail.id = 'roadDetail';
+    view.appendChild(detail);
+    renderRoadDetail();
+    view.appendChild(el('p', 'muted small', 'المعايير اللي مش في المحطات دي موجودة في الكروت والمكتبة.'));
+    function markSel() {
+      var nodes = document.querySelectorAll('.node');
+      Array.prototype.forEach.call(nodes, function (x, j) { x.classList.toggle('sel', M.stages[j].id === selStage); });
+    }
+    function renderRoadDetail() {
+      var box = document.getElementById('roadDetail');
+      if (!box) return;
+      box.textContent = '';
+      var i = M.stages.filter(function (s2) { return s2.id === selStage; })[0];
+      var idx = M.stages.indexOf(i);
+      var sv2 = stageSeen(i);
+      var card = el('div', 'rm-stage' + (sv2.pct === 100 ? ' done' : ''));
+      card.appendChild(ringFor(sv2.pct, String(i.n)));
+      var body = el('div');
+      body.appendChild(iconHead('h3', i.icon, i.title));
+      body.appendChild(el('p', '', i.desc));
+      body.appendChild(el('p', 'out', 'الناتج: ' + i.out));
+      if (!stageUnlocked(idx)) {
+        body.appendChild(el('p', 'small', 'المحطة دي لسه مقفولة. خلص دروس المحطة اللي قبلها عشان تفتحها.'));
+      } else {
+        body.appendChild(el('p', 'prog', 'شفت ' + sv2.seen + ' من ' + i.links.length + ' حاجة هنا (' + sv2.pct + '%)'));
+        var list = el('div', 'list');
+        i.links.forEach(function (id) { list.appendChild(linkChip(id, ITEMS[id] && ITEMS[id].type === 'card' ? 'std' : '')); });
+        body.appendChild(list);
+      }
+      card.appendChild(body);
+      box.appendChild(card);
+    }
   }
 
+  // ---------- spaced review (SM-2, on this device) ----------
+  function sm2(rec, q) {
+    rec = rec || { ef: 2.5, n: 0, i: 0, due: 0 };
+    if (q < 3) { rec.n = 0; rec.i = 1; }
+    else {
+      rec.n += 1;
+      rec.i = rec.n === 1 ? 1 : rec.n === 2 ? 6 : Math.round(rec.i * rec.ef);
+      rec.ef = Math.max(1.3, rec.ef + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02)));
+    }
+    rec.due = dayNum(dayKey(new Date())) + rec.i;
+    return rec;
+  }
+  function dueCount() {
+    var today = dayNum(dayKey(new Date()));
+    return Object.keys(S.rev || {}).filter(function (id) { return S.rev[id] && S.rev[id].due <= today; }).length;
+  }
+  function gradeRow(id) {
+    var g = el('div', 'grade');
+    g.appendChild(el('p', 'small muted', 'كنت فاكره قد إيه؟'));
+    var row = el('div', 'grade-row');
+    var opts = [['ما فكرتش', 0, 'x'], ['صعب', 3, 'circle-help'], ['كويس', 4, 'check'], ['سهل', 5, 'sparkles']];
+    var note = el('p', 'small muted grade-note', '');
+    opts.forEach(function (o) {
+      var b = el('button', 'grade-btn g' + o[1]);
+      b.type = 'button';
+      b.appendChild(HubIcons.svg(o[2], 'ico'));
+      b.appendChild(el('span', '', o[0]));
+      b.addEventListener('click', function () {
+        S.rev = S.rev || {};
+        S.rev[id] = sm2(S.rev[id], o[1]);
+        save();
+        note.textContent = 'المراجعة الجاية بعد ' + S.rev[id].i + ' يوم.';
+        Array.prototype.forEach.call(row.children, function (x) { x.disabled = true; });
+        updateHud();
+      });
+      row.appendChild(b);
+    });
+    g.appendChild(row);
+    g.appendChild(note);
+    return g;
+  }
+  function renderLib() {
+    view.appendChild(iconHead('h2', '🃏', 'المكتبة', 'page-title'));
+    view.appendChild(el('p', 'muted', 'كل المواد في مكان واحد. الكروت بتتعرض بالتكرار المتباعد: اللي تفكره بسهولة بيتأجل، واللي تنساه بيرجع بدري.'));
+    var due = dueCount();
+    var dueBox = el('div', 'box due-box');
+    dueBox.appendChild(el('b', '', 'كروت مستحقة النهارده: ' + due));
+    var go = el('button', 'btn primary', due ? 'ابدأ المراجعة' : 'افتح الكروت');
+    go.type = 'button';
+    go.addEventListener('click', function () { location.hash = '#/cards'; });
+    dueBox.appendChild(el('div', 'btn-row')).appendChild(go);
+    view.appendChild(dueBox);
+    var grid = el('div', 'lib-grid');
+    [
+      ['cards', 'كروت المعايير والأسئلة', deckList().length + ' عنصر', '#/cards'],
+      ['reels', 'ريلز قصيرة', M.items.filter(function (x) { return x.type === 'reel'; }).length + ' ريل', '#/reels'],
+      ['dg', 'رسومات توضيحية', M.items.filter(function (x) { return x.type === 'diagram'; }).length + ' رسم', '#/dg'],
+      ['gloss', 'المصطلحات', 'قاموس عربي إنجليزي', '#/gloss'],
+    ].forEach(function (c) {
+      var sec = M.sections.filter(function (s2) { return s2.id === c[0]; })[0];
+      var b = el('button', 'lib-card');
+      b.type = 'button';
+      b.appendChild(HubIcons.put(el('span', 'lib-ic'), sec ? sec.icon : ''));
+      b.appendChild(el('b', '', c[1]));
+      b.appendChild(el('span', 'small muted', c[2]));
+      b.addEventListener('click', function () { location.hash = c[3]; });
+      grid.appendChild(b);
+    });
+    view.appendChild(grid);
+  }
 
   // ---------- lessons ----------
   var FIN_OF = { 'قائمة الدخل': 'fin-income', 'التدفقات النقدية': 'fin-cash', 'الميزانية': 'fin-bs' };
@@ -481,12 +682,12 @@
     M.stages.forEach(function (st) {
       var list = lessonItems().filter(function (it) { return it.stage === st.id; });
       if (!list.length) return;
-      view.appendChild(el('h3', 'stage-h', st.icon + ' محطة ' + st.n + ': ' + st.title));
+      view.appendChild(iconHead('h3', st.icon, 'محطة ' + st.n + ': ' + st.title, 'stage-h'));
       var wrap = el('div', 'lesson-list');
       list.forEach(function (it) {
         var b = el('button', 'lesson-row' + (S.done[it.id] ? ' done' : ''));
         b.type = 'button';
-        b.appendChild(el('span', 'ic', it.icon));
+        b.appendChild(HubIcons.put(el('span', 'ic'), it.icon));
         var t = el('span', 'lt');
         t.appendChild(el('b', '', it.standard));
         t.appendChild(el('span', 'small', it.title));
@@ -517,7 +718,7 @@
     });
     function draw(d) {
       var head = el('div', 'lesson-head');
-      head.appendChild(el('span', 'dk-kind', it.icon + ' ' + (d.kind === 'fundamentals' ? 'أساسيات القوائم' : d.code)));
+      head.appendChild(iconHead('span', it.icon, d.kind === 'fundamentals' ? 'أساسيات القوائم' : d.code, 'dk-kind'));
       head.appendChild(el('h2', 'page-title', d.title));
       if (d.en) head.appendChild(el('p', 'small muted', d.en));
       view.appendChild(head);
@@ -633,6 +834,7 @@
     var stage = el('div', 'dk-stage');
     stage.id = 'dkStage';
     stage.appendChild(buildCard(it));
+    if (it.type === 'card') stage.appendChild(gradeRow(it.id));
     view.appendChild(stage);
     enableSwipe(stage);
 
@@ -683,7 +885,7 @@
   function buildCard(it) {
     var box = el('article', 'dk-card');
     var kind = it.type === 'quiz' ? 'سؤال' : 'كارت معيار';
-    box.appendChild(el('span', 'dk-kind', it.icon + ' ' + kind));
+    box.appendChild(iconHead('span', it.icon, kind, 'dk-kind'));
     if (it.type === 'card') {
       var c = CARDS[it.id];
       box.appendChild(el('h2', '', shortTitle(it)));
@@ -793,14 +995,14 @@
       slide.appendChild(v);
       slide.appendChild(el('span', 'reel-count', (idx + 1) + ' / ' + reels.length));
       var info = el('div', 'reel-info');
-      info.appendChild(el('h2', '', it.icon + ' ' + it.title));
+      info.appendChild(iconHead('h2', it.icon, it.title));
       var row = el('div', 'btn-row');
       var known = (it.links || []).filter(function (x) { return ITEMS[x] || STAGES[x]; });
       var cards = known.filter(function (x) { return ITEMS[x] && (ITEMS[x].type === 'card' || ITEMS[x].type === 'quiz'); });
       var others = known.filter(function (x) { return cards.indexOf(x) < 0; });
       var toShow = cards.slice(0, 1).concat(others.slice(0, 2));
       toShow.forEach(function (x) {
-        var label = STAGES[x] ? STAGES[x].icon + ' ' + STAGES[x].title
+        var label = STAGES[x] ? STAGES[x].title
           : ITEMS[x].type === 'quiz' ? ITEMS[x].quiz.std : shortTitle(ITEMS[x]);
         var b = el('button', 'btn', label);
         b.type = 'button';
@@ -879,7 +1081,7 @@
         b.style.display = 'block';
         b.style.width = '100%';
         b.style.textAlign = 'start';
-        b.appendChild(el('h3', '', it.icon + ' ' + it.title));
+        b.appendChild(iconHead('h3', it.icon, it.title));
         b.addEventListener('click', function () { location.hash = '#/dg/' + it.id; });
         view.appendChild(b);
       });
@@ -892,7 +1094,7 @@
     var back = el('button', 'btn', '← كل الرسومات'); back.type = 'button';
     back.addEventListener('click', function () { location.hash = '#/dg'; });
     view.appendChild(back);
-    view.appendChild(el('h2', 'page-title', it.icon + ' ' + it.title));
+    view.appendChild(iconHead('h2', it.icon, it.title, 'page-title'));
     var body = el('div', 'dg-body');
     body.textContent = 'جاري التحميل...';
     view.appendChild(body);

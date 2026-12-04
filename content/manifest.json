@@ -18,32 +18,42 @@
    "id": "cards",
    "icon": "🃏",
    "label": "الكروت",
-   "route": "#/cards"
+   "route": "#/cards",
+   "tab": false
   },
   {
    "id": "reels",
    "icon": "🎬",
    "label": "الريلز",
-   "route": "#/reels"
+   "route": "#/reels",
+   "tab": false
   },
   {
    "id": "dg",
    "icon": "🖼️",
    "label": "الرسومات",
-   "route": "#/dg"
+   "route": "#/dg",
+   "tab": false
   },
   {
    "id": "gloss",
    "icon": "📖",
    "label": "المصطلحات",
    "route": "#/gloss",
-   "file": "glossary.md"
+   "file": "glossary.md",
+   "tab": false
   },
   {
    "id": "prog",
    "icon": "✅",
    "label": "تقدمي",
    "route": "#/prog"
+  },
+  {
+   "id": "lib",
+   "icon": "🃏",
+   "label": "المكتبة",
+   "route": "#/lib"
   }
  ],
  "stages": [
