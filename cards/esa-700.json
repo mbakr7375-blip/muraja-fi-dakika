@@ -1,0 +1,23 @@
+{
+  "standard": "ESA 700",
+  "title_en": "Auditor's Report on a Complete Set of General Purpose Financial Statements",
+  "title_ar": "تكوين الرأي وإعداد تقرير مراقب الحسابات عن القوائم المالية كاملة ذات الأغراض العامة",
+  "title_ar_status": "مؤكد من عنوان القرار (مقطوع جزئياً)",
+  "edition": "2025 (قرار رئيس مجلس الوزراء رقم 3725 لسنة 2025)",
+  "effective": "السنوات المالية اللي تبدأ في 1 يناير 2027 أو بعده",
+  "study_aid_note": "أداة مذاكرة، مش النص الرسمي. الملخص صياغة بكلامنا من هدف المعيار.",
+  "objective_en": "Not confirmed. The summary covers structure only: forming the opinion, the form of the opinion, the content of the report, and other information presented with the financial statements.",
+  "objective_ar": "الملخص هنا بيغطي الهيكل بس: تكوين الرأي، وشكل الرأي، ومحتوى التقرير، والمعلومات الأخرى اللي بتتعرض مع القوائم المالية.",
+  "objective_status": "الهدف غير متأكد منه",
+  "topics_ar": [
+    "تكوين الرأي على القوائم المالية",
+    "شكل الرأي",
+    "محتوى تقرير المراجع",
+    "المعلومات الأخرى المعروضة مع القوائم المالية"
+  ],
+  "unverified": [
+    "الهدف الرسمي لم يتأكد منه من النص",
+    "صياغة عناصر التقرير غير متحقق منها"
+  ],
+  "source": "https://fra.gov.eg/wp-content/uploads/2025/10/3725-2025.pdf"
+}

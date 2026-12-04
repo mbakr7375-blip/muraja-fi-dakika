@@ -1,0 +1,17 @@
+{
+  "standard": "ESA 265",
+  "title_en": "Communicating Deficiencies in Internal Control",
+  "title_ar": "",
+  "title_ar_status": "غير متحقق",
+  "edition": "2025 (قرار رئيس مجلس الوزراء رقم 3725 لسنة 2025)",
+  "effective": "السنوات المالية اللي تبدأ في 1 يناير 2027 أو بعده",
+  "study_aid_note": "أداة مذاكرة، مش النص الرسمي. الملخص صياغة بكلامنا من هدف المعيار.",
+  "objective_en": "The auditor communicates in writing to those charged with governance, and to management where relevant, the significant deficiencies in internal control identified during the audit.",
+  "objective_ar": "المراجع يبلغ بالكتابة المسئولين عن الحوكمة، والإدارة لو لزم، بأوجه القصور الجوهرية في الرقابة الداخلية اللي اكتشفها أثناء المراجعة.",
+  "objective_status": "مقروء من نص القرار (الهدف 5)",
+  "unverified": [
+    "ربط رقم المعيار بالعنوان العربي غير متأكد منه",
+    "العنوان العربي غير متحقق"
+  ],
+  "source": "https://fra.gov.eg/wp-content/uploads/2025/10/3725-2025.pdf"
+}

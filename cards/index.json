@@ -1,0 +1,97 @@
+{
+  "note": "أداة مذاكرة، مش النص الرسمي. الملخص صياغة بكلامنا من هدف المعيار.",
+  "source": "https://fra.gov.eg/wp-content/uploads/2025/10/3725-2025.pdf",
+  "checked": "2026-12-03",
+  "cards": [
+    {
+      "standard": "ESA 210",
+      "title_ar": "شروط التكليف بعمليات المراجعة",
+      "file": "cards/esa-210.json",
+      "objective_status": "مقروء من نص القرار (الهدف 3)"
+    },
+    {
+      "standard": "ESA 220",
+      "title_ar": "مراقبة الجودة لعمليات مراجعة القوائم المالية",
+      "file": "cards/esa-220.json",
+      "objective_status": "مقروء من نص القرار (الهدف 6)"
+    },
+    {
+      "standard": "ESA 230",
+      "title_ar": "توثيق أعمال المراجعة",
+      "file": "cards/esa-230.json",
+      "objective_status": "مقروء من نص القرار (الهدف 5)"
+    },
+    {
+      "standard": "ESA 265",
+      "title_ar": "Communicating Deficiencies in Internal Control",
+      "file": "cards/esa-265.json",
+      "objective_status": "مقروء من نص القرار (الهدف 5)"
+    },
+    {
+      "standard": "ESA 315",
+      "title_ar": "Identifying and Assessing the Risks of Material Misstatement",
+      "file": "cards/esa-315.json",
+      "objective_status": "مؤكد من نص القرار (الهدف 11)"
+    },
+    {
+      "standard": "ESA 330",
+      "title_ar": "إجراءات مراقب الحسابات تجاه المخاطر التي تم تقييمها",
+      "file": "cards/esa-330.json",
+      "objective_status": "مقروء من نص القرار (الهدف 3)"
+    },
+    {
+      "standard": "ESA 450",
+      "title_ar": "تقييم التحريفات المكتشفة خلال المراجعة",
+      "file": "cards/esa-450.json",
+      "objective_status": "مقروء من نص القرار (الهدف 3)"
+    },
+    {
+      "standard": "ESA 500",
+      "title_ar": "أدلة المراجعة",
+      "file": "cards/esa-500.json",
+      "objective_status": "مقروء من نص القرار (الهدف 4)"
+    },
+    {
+      "standard": "ESA 505",
+      "title_ar": "المصادقات الخارجية",
+      "file": "cards/esa-505.json",
+      "objective_status": "مقروء من نص القرار (الهدف 5)"
+    },
+    {
+      "standard": "ESA 530",
+      "title_ar": "المراجعة بالعينة",
+      "file": "cards/esa-530.json",
+      "objective_status": "مقروء من نص القرار (الهدف 4)"
+    },
+    {
+      "standard": "ESA 540",
+      "title_ar": "مراجعة التقديرات المحاسبية وما يتعلق بها من إفصاحات",
+      "file": "cards/esa-540.json",
+      "objective_status": "مقروء من نص القرار (الهدف 11)"
+    },
+    {
+      "standard": "ESA 600",
+      "title_ar": "اعتبارات خاصة - مراجعة القوائم المالية لمجموعة (بما في ذلك عمل مراقبي وحدات المجموعة)",
+      "file": "cards/esa-600.json",
+      "objective_status": "الهدف غير متأكد منه"
+    },
+    {
+      "standard": "ESA 700",
+      "title_ar": "تكوين الرأي وإعداد تقرير مراقب الحسابات عن القوائم المالية كاملة ذات الأغراض العامة",
+      "file": "cards/esa-700.json",
+      "objective_status": "الهدف غير متأكد منه"
+    },
+    {
+      "standard": "ESA 705",
+      "title_ar": "Modifications to the Opinion in the Independent Auditor's Report",
+      "file": "cards/esa-705.json",
+      "objective_status": "مؤكد من نص القرار (الهدف 4)"
+    },
+    {
+      "standard": "ESA 706",
+      "title_ar": "Emphasis of Matter and Other Matter Paragraphs",
+      "file": "cards/esa-706.json",
+      "objective_status": "مؤكد من نص القرار (الهدف 6)"
+    }
+  ]
+}

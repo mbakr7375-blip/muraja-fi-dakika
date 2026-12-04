@@ -1,0 +1,26 @@
+{
+  "standard": "ESA 600",
+  "title_en": "Special Considerations: Audits of Group Financial Statements",
+  "title_ar": "اعتبارات خاصة - مراجعة القوائم المالية لمجموعة (بما في ذلك عمل مراقبي وحدات المجموعة)",
+  "title_ar_status": "مؤكد من عنوان القرار (مقطوع جزئياً)",
+  "edition": "2025 (قرار رئيس مجلس الوزراء رقم 3725 لسنة 2025)",
+  "effective": "السنوات المالية اللي تبدأ في 1 يناير 2027 أو بعده",
+  "study_aid_note": "أداة مذاكرة، مش النص الرسمي. الملخص صياغة بكلامنا من هدف المعيار.",
+  "objective_en": "Not confirmed. The summary covers scope and topics only: it applies to audits of group financial statements, including the work of component auditors, and builds on ESA 220, 230, 300 and 315.",
+  "objective_ar": "الملخص هنا بيغطي النطاق والمواضيع بس: بيتطبق على مراجعة القوائم المالية للمجموعة، وده يشمل عمل مراقبي وحدات المجموعة.",
+  "objective_status": "الهدف غير متأكد منه",
+  "topics_ar": [
+    "قبول التكليف والاستمرار فيه",
+    "استراتيجية المجموعة وخطتها",
+    "فهم المجموعة وبيئتها",
+    "المخاطر والأهمية النسبية",
+    "الاستجابات للمخاطر",
+    "تقييم عمل مراقب الوحدة",
+    "التقرير والتوثيق"
+  ],
+  "unverified": [
+    "التوافق مع ISA 600 (المعدل 2023) غير متحقق",
+    "الهدف الرسمي لم يُقرأ"
+  ],
+  "source": "https://fra.gov.eg/wp-content/uploads/2025/10/3725-2025.pdf"
+}

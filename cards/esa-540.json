@@ -1,0 +1,16 @@
+{
+  "standard": "ESA 540",
+  "title_en": "Accounting Estimates and Related Disclosures",
+  "title_ar": "مراجعة التقديرات المحاسبية وما يتعلق بها من إفصاحات",
+  "title_ar_status": "مؤكد من عنوان القرار",
+  "edition": "2025 (قرار رئيس مجلس الوزراء رقم 3725 لسنة 2025)",
+  "effective": "السنوات المالية اللي تبدأ في 1 يناير 2027 أو بعده",
+  "study_aid_note": "أداة مذاكرة، مش النص الرسمي. الملخص صياغة بكلامنا من هدف المعيار.",
+  "objective_en": "The auditor obtains sufficient appropriate audit evidence on whether accounting estimates, and the related disclosures, are reasonable in the context of the applicable financial reporting framework.",
+  "objective_ar": "المراجع يحصل على أدلة كافية ومناسبة إن التقديرات المحاسبية والإفصاحات المتعلقة بيها معقولة حسب إطار إعداد التقارير المالية المطبق.",
+  "objective_status": "مقروء من نص القرار (الهدف 11)",
+  "unverified": [
+    "لا يوجد بند غير متحقق في هذا الملخص (غير النص الكامل للمتطلبات)"
+  ],
+  "source": "https://fra.gov.eg/wp-content/uploads/2025/10/3725-2025.pdf"
+}

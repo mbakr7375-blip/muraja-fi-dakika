@@ -1,0 +1,16 @@
+{
+  "standard": "ESA 220",
+  "title_en": "Quality Management for an Audit of Financial Statements",
+  "title_ar": "مراقبة الجودة لعمليات مراجعة القوائم المالية",
+  "title_ar_status": "مؤكد من عنوان القرار",
+  "edition": "2025 (قرار رئيس مجلس الوزراء رقم 3725 لسنة 2025)",
+  "effective": "السنوات المالية اللي تبدأ في 1 يناير 2027 أو بعده",
+  "study_aid_note": "أداة مذاكرة، مش النص الرسمي. الملخص صياغة بكلامنا من هدف المعيار.",
+  "objective_en": "Engagement-level quality management procedures are applied to the audit so that it is carried out in line with the firm's quality management system and with professional and regulatory requirements.",
+  "objective_ar": "إجراءات مراقبة الجودة على مستوى التكليف بتتطبق على المراجعة، عشان تتم وفق نظام جودة مكتب المراجعة والمتطلبات المهنية والقانونية.",
+  "objective_status": "مقروء من نص القرار (الهدف 6)",
+  "unverified": [
+    "يُقرأ مع معيار مراقبة الجودة رقم 1 (QC 1) ولم يُفحص هنا"
+  ],
+  "source": "https://fra.gov.eg/wp-content/uploads/2025/10/3725-2025.pdf"
+}

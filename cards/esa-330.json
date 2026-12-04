@@ -1,0 +1,16 @@
+{
+  "standard": "ESA 330",
+  "title_en": "Auditor's Responses to Assessed Risks",
+  "title_ar": "إجراءات مراقب الحسابات تجاه المخاطر التي تم تقييمها",
+  "title_ar_status": "مؤكد من عنوان القرار",
+  "edition": "2025 (قرار رئيس مجلس الوزراء رقم 3725 لسنة 2025)",
+  "effective": "السنوات المالية اللي تبدأ في 1 يناير 2027 أو بعده",
+  "study_aid_note": "أداة مذاكرة، مش النص الرسمي. الملخص صياغة بكلامنا من هدف المعيار.",
+  "objective_en": "The auditor obtains sufficient appropriate audit evidence about the assessed risks of material misstatement, by designing and implementing appropriate responses to those risks.",
+  "objective_ar": "المراجع يحصل على أدلة مراجعة كافية ومناسبة عن المخاطر اللي اتقيمت، من خلال تصميم وتنفيذ إجراءات مناسبة لها.",
+  "objective_status": "مقروء من نص القرار (الهدف 3)",
+  "unverified": [
+    "لا يوجد بند غير متحقق في هذا الملخص (غير النص الكامل للمتطلبات)"
+  ],
+  "source": "https://fra.gov.eg/wp-content/uploads/2025/10/3725-2025.pdf"
+}

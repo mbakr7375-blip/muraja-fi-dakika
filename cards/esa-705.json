@@ -1,0 +1,21 @@
+{
+  "standard": "ESA 705",
+  "title_en": "Modifications to the Opinion in the Independent Auditor's Report",
+  "title_ar": "",
+  "title_ar_status": "غير متحقق",
+  "edition": "2025 (قرار رئيس مجلس الوزراء رقم 3725 لسنة 2025)",
+  "effective": "السنوات المالية اللي تبدأ في 1 يناير 2027 أو بعده",
+  "study_aid_note": "أداة مذاكرة، مش النص الرسمي. الملخص صياغة بكلامنا من هدف المعيار.",
+  "objective_en": "The auditor expresses clearly an appropriately modified opinion when the financial statements as a whole contain a material misstatement, or when the auditor cannot obtain enough audit evidence to conclude that they are free of material misstatement.",
+  "objective_ar": "المراجع بيعبر بوضوح عن رأي معدل مناسب لو: القوائم المالية ككل فيها تحريف جوهري، أو لو مقدرش يحصل على أدلة كافية يقول منها إنها خالية من تحريف جوهري.",
+  "objective_status": "مؤكد من نص القرار (الهدف 4)",
+  "key_terms_ar": [
+    "الأثر الشامل (pervasive): أثر مش محصور في بند واحد، أو لو محصور بس بيغطي جزء كبير، أو بيخص إفصاحات أساسية لفهم القوائم",
+    "الرأي المعدل: رأي متحفظ، أو معارض، أو امتناع عن إبداء الرأي"
+  ],
+  "unverified": [
+    "العنوان العربي غير متحقق",
+    "شروط اختيار نوع الرأي المعدل ما اتقرأتش بوضوح"
+  ],
+  "source": "https://fra.gov.eg/wp-content/uploads/2025/10/3725-2025.pdf"
+}
