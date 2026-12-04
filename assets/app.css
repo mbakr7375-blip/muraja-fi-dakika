@@ -310,3 +310,18 @@ details.more ul{margin-top:4px}
 .real-lk:hover,.real-lk:focus{text-decoration:underline}
 .real-tot .real-line{font-weight:800}
 @media (prefers-reduced-motion: reduce){ .real-gh,.real-tot{transition:none} }
+
+/* Offline indicator and install card */
+.net-pill{display:inline-block;margin:8px 0 0;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:var(--accent-soft);color:var(--accent)}
+.net-pill.off{background:var(--warn-soft);color:var(--warn)}
+.net-pill[hidden]{display:none}
+.install{border-inline-start:3px solid var(--accent)}
+.install h2{margin-bottom:6px}
+.install-steps{padding-inline-start:20px;margin:8px 0 0;line-height:1.9}
+.install-steps li{margin-bottom:4px}
+.install .btn-row{margin-top:12px}
+.reel-save{align-items:center}
+.reel-save .small{flex-basis:100%;margin:2px 0 0}
+.reel-info .muted{color:#e6e6e6}
+.reel-info .btn:disabled{opacity:.85}
+.install .btn[hidden]{display:none}

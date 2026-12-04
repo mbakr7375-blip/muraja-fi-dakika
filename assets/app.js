@@ -194,6 +194,8 @@
 
   function init() {
     bindTheme();
+    setupNet();
+    registerSW();
     var quizzesP = fetchText('content/quizzes.json').then(function (t) {
       return JSON.parse(t);
     }).catch(function () { return { cards: {} }; });
@@ -503,6 +505,7 @@
     view.appendChild(hero);
     view.appendChild(el('h2', 'page-title', 'الطريق من أول الشغل للتقرير'));
     view.appendChild(el('p', 'muted', 'ست محطات بالترتيب. المحطة اللي بعدها بتتفتح لما تخلص دروس اللي قبلها. اضغط على أي محطة عشان تشوف تفاصيلها.'));
+    view.appendChild(installCard());
 
     var n = M.stages.length;
     var H = n * 150 + 40;
@@ -1155,6 +1158,7 @@
         row.appendChild(b);
       });
       info.appendChild(row);
+      info.appendChild(reelSaveRow(it));
       slide.appendChild(info);
       feed.appendChild(slide);
       videos.push({ id: it.id, v: v, slide: slide });
@@ -1373,6 +1377,107 @@
     });
     rowb.appendChild(reset);
     view.appendChild(rowb);
+  }
+
+  // ---------- offline and install ----------
+  var REELS_CACHE = 'muraja-reels-v1';   // keep in sync with sw.js
+  var deferredInstall = null;
+
+  function registerSW() {
+    if (!('serviceWorker' in navigator)) return;
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () { /* the site still works online */ });
+    });
+  }
+
+  function paintNet() {
+    var p = document.getElementById('net');
+    if (!p) return;
+    var on = navigator.onLine !== false;
+    p.hidden = false;
+    p.textContent = on ? 'متصل بالنت' : 'بدون نت: شغالة من المحفوظ';
+    p.className = 'net-pill ' + (on ? 'on' : 'off');
+  }
+
+  function setupNet() {
+    paintNet();
+    window.addEventListener('online', paintNet);
+    window.addEventListener('offline', paintNet);
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredInstall = e;
+      var ib = document.getElementById('install-btn');
+      if (ib) ib.hidden = false;
+    });
+  }
+
+  function installCard() {
+    var box = el('section', 'box install');
+    box.appendChild(iconHead('h2', '📲', 'تثبيت على الموبايل / يعمل بدون نت'));
+    box.appendChild(el('p', 'small', 'ضيف الأداة على شاشة الموبايل زي أي تطبيق. وبعد أول مرة تفتحها وانت متصل، الكروت والدروس والمصطلحات بتفضل شغالة من غير نت.'));
+    var steps = el('ol', 'small install-steps');
+    [
+      'أندرويد: افتح الرابط في Chrome، واضغط على النقط التلاتة فوق، واختار "إضافة إلى الشاشة الرئيسية" أو "تثبيت التطبيق".',
+      'آيفون: افتح الرابط في Safari، واضغط زرار المشاركة (المربع اللي عليه سهم لفوق)، واختار "إضافة إلى الشاشة الرئيسية".',
+      'افتح الأداة مرة واحدة وانت متصل بالنت. بعدها تقدر تفتحها من الشاشة الرئيسية من غير نت.',
+      'الريلز مش بتتحفظ لوحدها عشان حجمها كبير. لو عايز ريل يفضل معاك، اضغط "حمّل للأوفلاين" تحته.'
+    ].forEach(function (s) { steps.appendChild(el('li', '', s)); });
+    box.appendChild(steps);
+    var row = el('div', 'btn-row');
+    var ib = el('button', 'btn primary', 'ثبّتها دلوقتي');
+    ib.type = 'button';
+    ib.id = 'install-btn';
+    ib.hidden = !deferredInstall;
+    ib.addEventListener('click', function () {
+      if (!deferredInstall) return;
+      deferredInstall.prompt();
+      deferredInstall.userChoice.then(function () { deferredInstall = null; ib.hidden = true; });
+    });
+    row.appendChild(ib);
+    box.appendChild(row);
+    return box;
+  }
+
+  function reelSaveRow(it) {
+    var row = el('div', 'btn-row reel-save');
+    var b = el('button', 'btn', 'حمّل للأوفلاين');
+    b.type = 'button';
+    var note = el('span', 'small muted', '');
+    row.appendChild(b);
+    row.appendChild(note);
+    function paintSaved(yes) {
+      b.textContent = yes ? 'محفوظ للأوفلاين ✓' : 'حمّل للأوفلاين';
+      b.disabled = !!yes;
+    }
+    if (!('caches' in window)) {
+      b.disabled = true;
+      note.textContent = 'المتصفح ده مش بيحفظ للأوفلاين.';
+      return row;
+    }
+    caches.open(REELS_CACHE)
+      .then(function (c) { return c.match(it.file); })
+      .then(function (hit) { paintSaved(!!hit); })
+      .catch(function () { /* state stays "download" */ });
+    b.addEventListener('click', function () {
+      if (navigator.onLine === false) {
+        note.textContent = 'محتاج نت عشان تحمّله. وصّل بالنت وجرّب تاني.';
+        return;
+      }
+      b.disabled = true;
+      b.textContent = 'بنحمّل...';
+      note.textContent = '';
+      fetch(it.file, { cache: 'no-cache' }).then(function (r) {
+        if (!r.ok) throw new Error('download failed');
+        return caches.open(REELS_CACHE).then(function (c) { return c.put(it.file, r); });
+      }).then(function () {
+        paintSaved(true);
+        note.textContent = 'تقدر تشوفه من غير نت.';
+      }).catch(function () {
+        paintSaved(false);
+        note.textContent = 'ما اتحملش. جرّب تاني وانت متصل.';
+      });
+    });
+    return row;
   }
 
   init();
