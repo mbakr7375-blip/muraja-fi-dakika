@@ -114,6 +114,51 @@
   }
   function clear() { view.textContent = ''; stopObserver(); }
 
+  // ---------- trust badge, official source line, last-updated date ----------
+  var OFFICIAL_URL = 'https://fra.gov.eg/wp-content/uploads/2025/10/3725-2025.pdf';
+  function hasFlag(list) {
+    return list.some(function (x) { return x && (x.indexOf('غير') >= 0 || x.indexOf('تحقق') >= 0); });
+  }
+  function trustBlock(o) {
+    var wrap = el('div', 'trust');
+    var row = el('div', 'trust-row');
+    var badge = el('span', 'mk ' + (o.flagged ? 'mk-flag' : (o.explain ? 'mk-info' : 'mk-ok')));
+    var label = o.flagged ? 'فيه بنود لسه بنتحقق منها' + (o.count ? ' (' + o.count + ')' : '')
+      : (o.explain ? 'شرح عام، مش نص المعيار' : 'اتراجع على المصدر');
+    HubIcons.put(badge, o.flagged ? 'triangle-alert' : (o.explain ? 'lightbulb' : 'circle-check'));
+    badge.appendChild(document.createTextNode(' ' + label));
+    row.appendChild(badge);
+    if (o.updated) row.appendChild(el('span', 'small muted trust-date', 'آخر تحديث: ' + o.updated));
+    wrap.appendChild(row);
+    var src = el('p', 'small trust-src');
+    src.appendChild(document.createTextNode('المصدر الرسمي: '));
+    if (o.url) {
+      var a = el('a', '', o.label);
+      a.href = o.url; a.target = '_blank'; a.rel = 'noopener';
+      src.appendChild(a);
+    } else {
+      src.appendChild(document.createTextNode(o.label));
+    }
+    wrap.appendChild(src);
+    return wrap;
+  }
+  function lessonTrust(d) {
+    var unv = (d.unverified || []).length;
+    var flagged = unv > 0 || hasFlag([d.official_status, d.objective_status].concat((d.requirements || []).map(function (r) { return r.s; })));
+    var fund = d.kind === 'fundamentals';
+    return trustBlock({
+      flagged: flagged, count: unv, explain: fund, updated: d.updated,
+      url: fund ? '' : OFFICIAL_URL,
+      label: fund ? 'شرح عام في أساسيات المحاسبة، مش نص رسمي' : 'قرار 3725 لسنة 2025 (الهيئة العامة للرقابة المالية)'
+    });
+  }
+  function cardTrust(c) {
+    var unv = (c.unverified || []).length;
+    return trustBlock({
+      flagged: unv > 0 || hasFlag([c.title_ar_status, c.objective_status]), count: unv, updated: c.updated,
+      url: c.source || OFFICIAL_URL, label: 'قرار 3725 لسنة 2025 (الهيئة العامة للرقابة المالية)'
+    });
+  }
   // ---------- suggest an edit (GitHub issue form) and a plain note fallback ----------
   var REPO_URL = 'https://github.com/mbakr7375-blip/muraja-fi-dakika';
   function editBar(id, title) {
@@ -775,6 +820,7 @@
       head.appendChild(el('h2', 'page-title', d.title));
       if (d.en) head.appendChild(el('p', 'small muted', d.en));
       view.appendChild(head);
+      view.appendChild(lessonTrust(d));
 
       if (d.official_ar !== undefined) {
         var off = el('p', 'small');
@@ -1095,6 +1141,7 @@
           ft.appendChild(document.createTextNode(' العنوان العربي لسه مش متأكد منه.'));
           box.appendChild(ft);
         }
+        box.appendChild(cardTrust(c));
         var obj = el('p', '', c.objective_ar || '');
         box.appendChild(el('p', 'linkhead', 'الهدف من المعيار'));
         box.appendChild(obj);

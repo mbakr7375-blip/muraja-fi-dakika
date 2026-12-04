@@ -341,4 +341,13 @@ details.more ul{margin-top:4px}
 .edit-btn,.note-btn{min-height:40px;font-size:14px;padding:6px 12px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 .edit-btn{background:var(--accent);color:#fff;border-color:var(--accent)}
 .note-btn{background:var(--surface);color:var(--accent)}
-.edit-bar .ic{width:18px;height:18px}
+.edit-bar svg{width:18px;height:18px}
+
+/* trust badge and source line */
+.trust{margin:6px 0 10px}
+.trust-row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.trust .mk{display:inline-flex;align-items:center;gap:4px;font-size:14px;padding:2px 8px;border-radius:999px}
+.trust .mk svg{width:15px;height:15px}
+.trust-date{font-size:13px}
+.trust-src{margin-top:4px;color:var(--muted);font-size:13.5px;line-height:1.6}
+.trust-src a{color:var(--accent);font-weight:700}
