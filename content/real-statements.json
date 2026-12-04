@@ -616,6 +616,205 @@
           ]
         }
       }
+    },
+    {
+      "id": "orascom",
+      "name": "أوراسكوم كونستراكشون",
+      "name_en": "Orascom Construction PLC",
+      "listing": "مدرجة في البورصة المصرية وبورصة أبوظبي",
+      "report": "القوائم المالية المجمعة للسنة المنتهية في 31 ديسمبر 2025 مع تقرير المراجع المستقل",
+      "source": "https://orascom.com/wp-content/uploads/Orascom-Construction-PLC-FS-Conso-31-Dec-2025English.pdf",
+      "source_label": "القوائم المالية المجمعة 2025 بالإنجليزي (PDF) على موقع أوراسكوم كونستراكشون",
+      "pages": "قائمة المركز المالي صفحة 9، والدخل صفحة 10، والتدفقات النقدية صفحة 12 (بالترقيم المطبوع في التقرير)",
+      "unit": "بالألف دولار أمريكي (التقرير معروض بالمليون ورقم عشري، والأرقام هنا مضروبة في ألف من غير تقريب)",
+      "cols": ["31 ديسمبر 2025", "31 ديسمبر 2024"],
+      "honesty": [
+        "النسخة بالإنجليزي، والأسماء زي ما هي في التقرير.",
+        "قائمة المركز المالي منشورة كصورة في الملف، فقرأنا الأرقام بالعين، وجمعنا كل إجمالي وطابق المكتوب لسنتين.",
+        "الإجماليات اللي التقرير ما كتبهاش اتحسبت، وكاتبين جنبها إنها من غير عنوان في التقرير.",
+        "توزيعات الأرباح المدفوعة للمساهمين في قائمة التدفقات (51.8 مليون في 2025 و43.0 في 2024) مختلفة عن اللي في قائمة التغير في حقوق الملكية (27.6 و67.2). التقرير في الصفحات دي مش بيشرح الفرق، فعرضناهم زي ما هما.",
+        "الإيضاحات المرفقة مش معروضة هنا، والأرقام بالدولار مش بالجنيه."
+      ],
+      "statements": {
+        "pl": {
+          "title": "قائمة الدخل",
+          "title_en": "Consolidated Statement of Profit or Loss",
+          "groups": [
+            {
+              "lesson": "fin-income",
+              "lines": [
+                ["Revenue", 5049800, 3254900],
+                ["Cost of sales", -4588300, -2952000],
+                ["Gross profit", 461500, 302900, "t"],
+                ["Other income (net)", 16300, 15000],
+                ["Selling, general and administrative expenses", -205600, -197800],
+                ["Operating profit", 272200, 120100, "t"],
+                ["Finance income", 36800, 128700],
+                ["Finance cost", -120900, -110900],
+                ["Net finance (cost) / income", -84100, 17800, "t"],
+                ["Income from equity accounted investees", 39200, 30000],
+                ["Profit before income tax", 227300, 167900, "t"],
+                ["Income tax", -21600, -34100],
+                ["Net profit", 205700, 133800, "t"],
+                ["Foreign currency translation differences", 86100, -119400],
+                ["Total comprehensive income", 291800, 14400, "t"],
+                ["Attributable to owners of the Company", 194800, 118000],
+                ["Attributable to non-controlling interests", 10900, 15800]
+              ]
+            }
+          ]
+        },
+        "sofp": {
+          "title": "قائمة المركز المالي",
+          "title_en": "Consolidated Statement of Financial Position",
+          "groups": [
+            {
+              "h": "Non-Current Assets",
+              "lesson": "fin-bs",
+              "lines": [
+                ["Property, plant and equipment", 178500, 141800],
+                ["Goodwill", 27700, 27700],
+                ["Trade and other receivables", 33100, 16000],
+                ["Equity accounted investees", 540000, 450000],
+                ["Deferred tax assets", 80300, 63200],
+                ["Total non-current assets", 859600, 698700, "t"]
+              ]
+            },
+            {
+              "h": "Current Assets",
+              "lesson": "fin-bs",
+              "lines": [
+                ["Inventories", 275400, 232400],
+                ["Trade and other receivables", 1902500, 1422800],
+                ["Contracts work in progress", 807800, 575700],
+                ["Current income tax receivables", 800, 400],
+                ["Cash and cash equivalents", 1369700, 1041300],
+                ["Total current assets", 4356200, 3272600, "t"],
+                ["TOTAL ASSETS", 5215800, 3971300, "t"]
+              ]
+            },
+            {
+              "h": "Equity",
+              "lesson": "fin-bs",
+              "lines": [
+                ["Share capital", 110200, 110200],
+                ["Share premium", 467300, 467300],
+                ["Reserves", -448900, -534000],
+                ["Retained earnings", 743900, 578000],
+                ["Equity attributable to owners of the Company", 872500, 621500, "t"],
+                ["Non-controlling interest", 28200, 26000],
+                ["TOTAL EQUITY", 900700, 647500, "t"]
+              ]
+            },
+            {
+              "h": "Non-Current Liabilities",
+              "lesson": "fin-bs",
+              "lines": [
+                ["Loans and borrowings", 31200, 7500],
+                ["Trade and other payables", 75700, 53500],
+                ["Deferred tax liabilities", 4900, 4300],
+                ["Total non-current liabilities", 111800, 65300, "t"]
+              ]
+            },
+            {
+              "h": "Current Liabilities",
+              "lesson": "fin-bs",
+              "lines": [
+                ["Loans and borrowings", 283700, 305700],
+                ["Trade and other payables", 2114300, 1460600],
+                ["Advanced payments from construction contracts", 708600, 873200],
+                ["Billing in excess of construction contracts", 986000, 555600],
+                ["Provisions", 74800, 37300],
+                ["Income tax payables", 35900, 26100],
+                ["Total current liabilities", 4203300, 3258500, "t"],
+                ["TOTAL LIABILITIES", 4315100, 3323800, "t"],
+                ["TOTAL EQUITY AND LIABILITIES", 5215800, 3971300, "t"]
+              ]
+            }
+          ]
+        },
+        "cf": {
+          "title": "قائمة التدفقات النقدية",
+          "title_en": "Consolidated Statement of Cash Flows",
+          "groups": [
+            {
+              "h": "Cash flows from operating activities: profit and adjustments",
+              "lesson": "fin-bridge",
+              "lines": [
+                ["Net profit for the year", 205700, 133800],
+                ["Depreciation", 32800, 31400],
+                ["Interest income", -32700, -21900],
+                ["Interest expense", 91800, 75800],
+                ["Net foreign exchange loss / (gain)", 25000, -71700],
+                ["Share in income of equity accounted investees", -39200, -30000],
+                ["Gain from disposal of subsidiaries", 0, -700],
+                ["Gain on sale of property, plant and equipment", -1900, -4300],
+                ["Income tax expense", 21600, 34100],
+                ["Subtotal of profit and adjustments (no label in the report)", 303100, 146500, "t"]
+              ]
+            },
+            {
+              "h": "Changes in working capital",
+              "lesson": "fin-cash",
+              "lines": [
+                ["Inventories", -27100, -91000],
+                ["Trade and other receivables", -408900, -528700],
+                ["Contract work in progress", -196400, -73500],
+                ["Trade and other payables", 618800, 533800],
+                ["Advanced payments construction contracts", -211100, 341200],
+                ["Billing in excess of construction contracts", 398300, 366700],
+                ["Provisions", 35400, 8500],
+                ["Subtotal of working capital changes (no label in the report)", 209000, 557000, "t"]
+              ]
+            },
+            {
+              "h": "Cash flows from operating activities: interest, dividends and tax",
+              "lesson": "fin-cash",
+              "lines": [
+                ["Interest paid", -91800, -75800],
+                ["Interest received", 32700, 21900],
+                ["Dividend from equity accounted investees", 16100, 13800],
+                ["Income taxes paid", -7500, -18200],
+                ["Cash flow generated from operating activities", 461600, 645200, "t"]
+              ]
+            },
+            {
+              "h": "Cash flows from investing activities",
+              "lesson": "fin-cash",
+              "lines": [
+                ["Proceed from sale of property, plant and equipment", 4900, 8700],
+                ["Proceed from sale of investments", 0, 2500],
+                ["Investments in property, plant and equipment", -52300, -75100],
+                ["Investment in associate", -45800, 0],
+                ["Cash flow used in investing activities", -93200, -63900, "t"]
+              ]
+            },
+            {
+              "h": "Cash flows from financing activities",
+              "lesson": "fin-cash",
+              "lines": [
+                ["Proceeds from borrowings", 306100, 122600],
+                ["Repayment of borrowings", -323500, -59200],
+                ["Lease payments", -7400, -5900],
+                ["Dividends paid to shareholders", -51800, -43000],
+                ["Dividends paid to non-controlling interest", -9600, -5000],
+                ["Other long term liabilities", 0, -6100],
+                ["Cash flow (used in) / generated from financing activities", -86200, 3400, "t"]
+              ]
+            },
+            {
+              "h": "Reconciliation to cash",
+              "lesson": "fin-cash",
+              "lines": [
+                ["Net change in cash and cash equivalents", 282200, 584700, "t"],
+                ["Cash and cash equivalents at 1 January", 1041300, 696600],
+                ["Currency translation adjustments", 46200, -240000],
+                ["Cash and cash equivalents at 31 December", 1369700, 1041300, "t"]
+              ]
+            }
+          ]
+        }
+      }
     }
   ],
   "bridge_note": "المراعي بتبدأ من الربح وتضيف الإهلاك والمصروفات اللي مالهاش خروج نقدي، وبعدين تعدل على التغير في رأس المال العامل. الاتصالات بتعرض المقبوض والمدفوع مباشرة، فالجمع بيطلع نفس الصافي من التشغيل بس بطريقة تانية."
