@@ -1,0 +1,40 @@
+name: اقتراح تعديل على درس أو كارت
+description: قول لنا إيه اللي غلط أو ناقص في درس أو كارت معين
+title: "[اقتراح] "
+labels: ["اقتراح تعديل"]
+body:
+  - type: input
+    id: lesson_id
+    attributes:
+      label: رقم الدرس أو الكارت
+      description: هتلاقيه فوق الدرس أو الكارت (زي esa-200)، ولو فتحت الاقتراح من الزرار هيتكتب لوحده.
+      placeholder: esa-200
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: إيه نوع الملاحظة؟
+      options:
+        - كلام غلط أو مش دقيق
+        - معلومة ناقصة
+        - مصطلح أو عنوان مش مظبوط
+        - رابط المصدر الرسمي مش شغال
+        - حاجة مش واضحة في الشرح
+        - تانية
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: اكتب الملاحظة
+      description: اكتب الجزء اللي فيه المشكلة، ولو تقدر، اكتب المصدر اللي بيقول الصح.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: رابط أو مرجع (اختياري)
+      description: رابط لنص رسمي أو مرجع يأكد كلامك.
+    validations:
+      required: false

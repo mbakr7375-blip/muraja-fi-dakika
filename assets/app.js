@@ -114,6 +114,39 @@
   }
   function clear() { view.textContent = ''; stopObserver(); }
 
+  // ---------- suggest an edit (GitHub issue form) and a plain note fallback ----------
+  var REPO_URL = 'https://github.com/mbakr7375-blip/muraja-fi-dakika';
+  function editBar(id, title) {
+    var bar = el('div', 'edit-bar');
+    var url = REPO_URL + '/issues/new?template=lesson-fix.yml&title=' +
+      encodeURIComponent('[' + id + '] اقتراح تعديل') + '&lesson_id=' + encodeURIComponent(id);
+    var a = el('a', 'btn edit-btn');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.appendChild(HubIcons.svg('file-pen-line', 'ic'));
+    a.appendChild(document.createTextNode(' اقترح تعديل'));
+    var n = el('button', 'btn note-btn');
+    n.type = 'button';
+    n.appendChild(HubIcons.svg('lightbulb', 'ic'));
+    n.appendChild(document.createTextNode(' ابعت ملاحظة'));
+    n.addEventListener('click', function () {
+      var txt = window.prompt('اكتب ملاحظتك على "' + title + '"', '');
+      if (!txt || !txt.trim()) return;
+      var full = 'ملاحظة على ' + id + ' (' + title + '):\n' + txt.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(full).then(function () { pop('اتنسخت الملاحظة، ابعتها لمصطفى'); },
+          function () { pop('اتسجلت الملاحظة'); });
+      } else {
+        pop('اتسجلت الملاحظة');
+      }
+    });
+    bar.appendChild(a);
+    bar.appendChild(n);
+    bar.appendChild(el('p', 'small muted', 'شفت حاجة غلط أو ناقصة؟ قولنا وهنراجعها.'));
+    return bar;
+  }
+
   function fetchText(url) {
     return fetch(url, { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -834,6 +867,7 @@
 
       view.appendChild(el('p', 'small muted note-foot', 'ملخص للمذاكرة، مش النص الرسمي للمعيار. المرجع النهائي هو نص القرار 3725 لسنة 2025. الكلام اللي عليه علامة تحقق راجعه قبل ما تعتمد عليه.'));
       if (d.source) view.appendChild(el('p', 'small muted', 'المصدر: ' + d.source));
+      view.appendChild(editBar(id, d.title));
       markDone(id);
     }
   }
@@ -1120,6 +1154,7 @@
       box.appendChild(fb);
       if (prevAns) showAnswer(opts, q, prevAns.i);
     }
+    box.appendChild(editBar(it.id, shortTitle(it)));
     var rel = relatedBox(it);
     if (rel) box.appendChild(rel);
     return box;

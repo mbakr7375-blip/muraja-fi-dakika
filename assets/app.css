@@ -334,3 +334,11 @@ details.more ul{margin-top:4px}
 .site-foot{margin:24px 12px 4px;padding:14px 4px 6px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.7}
 .site-foot p+p{margin-top:6px}
 .site-foot a{color:var(--accent)}
+
+/* suggest-edit bar */
+.edit-bar{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.edit-bar .small{flex-basis:100%;margin:0}
+.edit-btn,.note-btn{min-height:40px;font-size:14px;padding:6px 12px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.edit-btn{background:var(--accent);color:#fff;border-color:var(--accent)}
+.note-btn{background:var(--surface);color:var(--accent)}
+.edit-bar .ic{width:18px;height:18px}
