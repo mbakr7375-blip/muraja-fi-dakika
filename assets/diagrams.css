@@ -1,0 +1,88 @@
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0 0;min-width:0;overflow:hidden}
+.take{background:var(--accent-soft);border-radius:12px;padding:12px 14px;margin-top:12px}
+.take b{color:var(--accent)}
+.take p{margin-top:4px}
+details.check{margin-top:12px;border:1.5px dashed var(--accent);border-radius:12px;padding:6px 14px;background:var(--surface)}
+details.check summary{cursor:pointer;font-weight:700;color:var(--accent);list-style:none;min-height:44px;display:flex;align-items:center;gap:8px}
+details.check summary::-webkit-details-marker{display:none}
+details.check summary::after{content:"+";margin-inline-start:auto;font-size:1.4rem;line-height:1;color:var(--accent)}
+details.check[open] summary::after{content:"−"}
+details.check p{padding:10px 0 8px;border-top:1px solid var(--line);margin-top:4px}
+.flag{display:inline-block;font-size:.875rem;background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:0 6px;font-weight:700;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:.875rem;background:var(--info-soft);color:var(--info);border-radius:999px;padding:1px 10px;font-weight:700}
+.small{font-size:.9rem;color:var(--muted)}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes pop{from{transform:scale(.4);background:var(--line);box-shadow:none}}
+@keyframes flow{to{stroke-dashoffset:-14}}
+@keyframes flowY{to{background-position:0 12px}}
+
+/* 1. Road map */
+.road{position:relative;display:grid;gap:12px;padding:4px 0}
+.road::before,.road::after{content:"";position:absolute;inset-inline-start:22px;width:4px;border-radius:4px;top:28px;bottom:28px}
+.road::before{background:var(--line)}
+.road::after{background:var(--accent);transform-origin:top;animation:grow 5s ease-in-out both}
+.stage{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:start;animation:rise .5s both;animation-delay:calc(var(--i) * .9s)}
+.node{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:800;font-size:1.05rem;border:3px solid var(--bg);animation:pop .45s both;animation-delay:calc(var(--i) * .9s + .15s)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.card p{margin-top:4px;font-size:.98rem}
+.out{font-size:.92rem;color:var(--accent);font-weight:700;margin-top:6px}
+
+/* 2. Decision tree */
+.tree{display:grid;gap:0}
+.tn{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;font-weight:700;animation:rise .5s both;animation-delay:calc(var(--i) * .45s)}
+.tn small{display:block;font-weight:400;color:var(--muted);font-size:.92rem;margin-top:2px}
+.tn.q{border-color:var(--info);background:var(--info-soft)}
+.down{color:var(--muted);font-weight:700;font-size:.9rem;padding:5px 2px}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;align-items:center;margin-block:6px;animation:rise .5s both;animation-delay:calc(var(--i) * .45s)}
+.res{border-radius:12px;padding:10px 12px;font-weight:700;border:1.5px solid}
+.res small{display:block;font-weight:400;color:var(--ink);font-size:.88rem;line-height:1.5}
+.res.ok{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.res.warn{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.res.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.lbl{display:inline-block;font-size:.875rem;background:var(--ink);color:var(--surface);border-radius:6px;padding:0 8px;margin-bottom:4px}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}
+.ex .card b{color:var(--ink)}
+.ex .card .tagline{font-weight:800;font-size:.95rem}
+.matrix{width:100%;border-collapse:separate;border-spacing:6px;table-layout:fixed;font-size:.95rem;margin-top:10px}
+.matrix th,.matrix td{background:var(--bg);border-radius:10px;padding:8px 6px;text-align:center;font-weight:700;vertical-align:middle}
+.matrix th.side{text-align:start;font-weight:700;color:var(--muted);width:34%}
+.matrix .w{color:var(--warn)}
+.matrix .b{color:var(--bad)}
+.matrix .g{color:var(--accent)}
+
+/* 3. Cash flow */
+.flow{stroke-dasharray:7 7;animation:flow 1s linear infinite}
+.bar{transform-box:fill-box;transform-origin:50% 100%;animation:grow .8s both;animation-delay:calc(var(--i) * .35s + .2s)}
+.fig svg{display:block;width:100%;height:auto}
+.fig svg text{font-family:var(--font-text)}
+.eq{background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:.98rem}
+.ledger{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:10px}
+.ledger td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.ledger td.n{text-align:start;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700;width:34%}
+.ledger tr.tot td{font-weight:800;color:var(--accent)}
+
+/* 4. Group audit */
+.g{display:grid;gap:0}
+.g-top{background:var(--info);color:#fff;border-radius:12px;padding:12px 14px;text-align:center;font-weight:800;font-size:1.02rem}
+.g-top small{display:block;font-weight:400;opacity:.92;font-size:.9rem}
+.g-link{position:relative;min-height:52px;display:flex;align-items:center;justify-content:center;margin:0 auto;width:100%}
+.g-link::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:50%;width:3px;transform:translateX(-50%);background:repeating-linear-gradient(to bottom,var(--accent) 0 6px,transparent 6px 12px);animation:flowY 1s linear infinite}
+.g-link span{position:relative;background:var(--surface);color:var(--ink);font-size:.9rem;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid var(--line)}
+.g-comps{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.g-comp{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.95rem;min-width:0}
+.g-comp b{display:block;font-family:var(--font-display);font-size:1rem;margin-bottom:2px}
+.g-comp .who{display:inline-block;margin-top:6px;font-size:.875rem;font-weight:800;border-radius:6px;padding:0 6px}
+.g-comp.key{border-color:var(--accent)}
+.g-comp.key .who{background:var(--accent-soft);color:var(--accent)}
+.g-comp.small{border-style:dashed}
+.g-comp.small .who{background:var(--warn-soft);color:var(--warn)}
+.g-final{background:var(--accent);color:#fff;border-radius:12px;padding:12px 14px;text-align:center;font-weight:800}
+.g-final small{display:block;font-weight:400;opacity:.95;font-size:.92rem}
+
+
+@media (prefers-reduced-motion: reduce){
+  .road::after,.stage,.node,.tn,.split,.bar,.g-link::before,.flow{animation:none!important}
+}

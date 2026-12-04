@@ -1,0 +1,72 @@
+<!-- Study diagram. Summary only, not the official text. -->
+<div class="fig">
+    <svg viewBox="0 0 360 230" role="img" aria-label="ثلاث أنشطة: التشغيل والاستثمار والتمويل، كل واحد بيدخل أو يخرج فلوس من رصيد النقدية">
+      <defs>
+        <marker id="mIn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker>
+        <marker id="mOut" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--warn)"/></marker>
+      </defs>
+      <circle cx="180" cy="54" r="46" style="fill:var(--info-soft);stroke:var(--info);stroke-width:2"/>
+      <text x="180" y="49" text-anchor="middle" font-size="17" font-weight="800" style="fill:var(--ink)">رصيد</text>
+      <text x="180" y="67" text-anchor="middle" font-size="17" font-weight="800" style="fill:var(--ink)">النقدية</text>
+
+      <path class="flow" d="M60 126 Q60 96 148 87" fill="none" style="stroke:var(--accent);stroke-width:2.5" marker-end="url(#mIn)"/>
+      <path class="flow" d="M180 101 L180 127" fill="none" style="stroke:var(--warn);stroke-width:2.5" marker-end="url(#mOut)"/>
+      <path class="flow" d="M300 126 Q300 96 212 87" fill="none" style="stroke:var(--accent);stroke-width:2.5" marker-end="url(#mIn)"/>
+
+      <rect x="8" y="128" width="104" height="92" rx="12" style="fill:var(--surface);stroke:var(--accent);stroke-width:2"/>
+      <text x="60" y="150" text-anchor="middle" font-size="17" font-weight="800" style="fill:var(--accent)">التشغيل</text>
+      <text x="60" y="168" text-anchor="middle" font-size="16" style="fill:var(--muted)">النشاط اليومي</text>
+      <text x="60" y="200" text-anchor="middle" font-size="18" font-weight="800" style="fill:var(--accent)">+30,000</text>
+
+      <rect x="128" y="128" width="104" height="92" rx="12" style="fill:var(--surface);stroke:var(--warn);stroke-width:2"/>
+      <text x="180" y="150" text-anchor="middle" font-size="17" font-weight="800" style="fill:var(--warn)">الاستثمار</text>
+      <text x="180" y="168" text-anchor="middle" font-size="16" style="fill:var(--muted)">أصول طويلة</text>
+      <text x="180" y="200" text-anchor="middle" font-size="18" font-weight="800" style="fill:var(--warn)">-80,000</text>
+
+      <rect x="248" y="128" width="104" height="92" rx="12" style="fill:var(--surface);stroke:var(--accent);stroke-width:2"/>
+      <text x="300" y="150" text-anchor="middle" font-size="17" font-weight="800" style="fill:var(--accent)">التمويل</text>
+      <text x="300" y="168" text-anchor="middle" font-size="16" style="fill:var(--muted)">قروض وملاك</text>
+      <text x="300" y="200" text-anchor="middle" font-size="18" font-weight="800" style="fill:var(--accent)">+100,000</text>
+    </svg>
+    <p class="small" style="margin-top:6px">السهم الأخضر: فلوس داخلة. السهم البرتقالي: فلوس خارجة. الأرقام بالجنيه.</p>
+    <div class="eq"><span class="ltr">30,000 - 80,000 + 100,000 = +50,000</span><br>يعني رصيد النقدية زاد 50,000 جنيه في السنة.</div>
+  </div>
+
+  <div class="fig" style="margin-top:16px">
+    <p><b>ليه النور للتجارة كسبت 60,000 ومع ده نقديتها من التشغيل 30,000 بس؟</b></p>
+    <svg viewBox="0 0 360 250" role="img" aria-label="من الربح 60 ألف، نضيف الإهلاك 20 ألف، ونطرح زيادة العملاء 50 ألف، فتطلع نقدية التشغيل 30 ألف">
+      <line x1="10" y1="200" x2="350" y2="200" style="stroke:var(--line);stroke-width:2"/>
+      <rect class="bar" style="--i:0;fill:var(--info)" x="20" y="80" width="64" height="120" rx="4"/>
+      <rect class="bar" style="--i:1;fill:var(--accent)" x="100" y="40" width="64" height="40" rx="4"/>
+      <rect class="bar" style="--i:2;fill:var(--bad)" x="180" y="40" width="64" height="100" rx="4"/>
+      <rect class="bar" style="--i:3;fill:var(--accent)" x="260" y="140" width="64" height="60" rx="4"/>
+      <text x="52" y="70" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--info)">60 ألف</text>
+      <text x="132" y="32" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--accent)">+20 ألف</text>
+      <text x="212" y="32" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--bad)">-50 ألف</text>
+      <text x="292" y="132" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--accent)">30 ألف</text>
+      <text x="52" y="222" text-anchor="middle" font-size="16" style="fill:var(--ink)">الربح</text>
+      <text x="132" y="222" text-anchor="middle" font-size="16" style="fill:var(--ink)">إهلاك</text>
+      <text x="212" y="222" text-anchor="middle" font-size="16" style="fill:var(--ink)">زيادة</text>
+      <text x="212" y="238" text-anchor="middle" font-size="16" style="fill:var(--ink)">العملاء</text>
+      <text x="292" y="222" text-anchor="middle" font-size="16" style="fill:var(--ink)">نقدية</text>
+      <text x="292" y="238" text-anchor="middle" font-size="16" style="fill:var(--ink)">التشغيل</text>
+    </svg>
+
+    <table class="ledger">
+      <tr><td>مبيعات على الحساب (لسه العميل ما دفعش)</td><td class="n">200,000</td></tr>
+      <tr><td>فلوس اتحصلت فعلاً من العملاء</td><td class="n">150,000</td></tr>
+      <tr><td>مصروفات اتدفعت كاش</td><td class="n">120,000</td></tr>
+      <tr><td>إهلاك ماكينة (قيد في الدفاتر، مفيش فلوس خرجت)</td><td class="n">20,000</td></tr>
+      <tr class="tot"><td>الربح = 200,000 - 120,000 - 20,000</td><td class="n">60,000</td></tr>
+      <tr class="tot"><td>النقدية من التشغيل = 150,000 - 120,000</td><td class="n">30,000</td></tr>
+    </table>
+    <p class="small" style="margin-top:8px">الفرق: الربح 60 + إهلاك 20 - زيادة العملاء 50 = 30. الـ50 ألف دي كسب في الدفاتر، بس الفلوس لسه ما دخلتش الخزنة.</p>
+  </div>
+
+  <div class="take"><b>الخلاصة</b>
+    <p>الفلوس بتتقسم لتلات: تشغيل (النشاط اليومي)، واستثمار (أصول طويلة)، وتمويل (قروض وملاك). الربح بيتحسب بالاستحقاق، والنقدية بتتحسب بالفلوس اللي دخلت وخرجت فعلاً.</p>
+  </div>
+  <details class="check">
+    <summary>اختبر نفسك: ليه الربح 60 ألف والنقدية من التشغيل 30 ألف؟</summary>
+    <p>الـ50 ألف اللي لسه عند العملاء زودت الربح ومدخلتش الخزنة. والإهلاك 20 ألف خصم من الربح من غير فلوس خرجت، فبنرجعه بالجمع عشان نوصل للنقدية الحقيقية.</p>
+  </details>

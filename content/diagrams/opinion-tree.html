@@ -1,0 +1,46 @@
+<!-- Study diagram. Summary only, not the official text. -->
+<div class="fig">
+    <div class="tree">
+      <div class="tn" style="--i:0">لقيت مشكلة في القوائم<small>رقم غلط (ده اسمه تحريف)، أو دليل ما قدرتش أجمعه</small></div>
+      <div class="down" style="--i:0">↓</div>
+      <div class="tn q" style="--i:1">سؤال ١: هل المشكلة مادية؟<small>يعني لو اتعرفت، هتغيّر قرار حد بيقرا القوائم؟</small></div>
+      <div class="split" style="--i:2">
+        <div class="res ok"><span class="lbl">لا</span><br>رأي غير متحفظ<small>Unmodified</small></div>
+        <div class="down">نعم: كمّل للسؤال اللي تحت ↓</div>
+      </div>
+      <div class="tn q" style="--i:3">سؤال ٢: هل المشكلة منتشرة؟<small>منتشرة يعني: أثرها في كل القوائم، أو في جزء كبير منها، أو في إفصاح أساسي لفهمها</small></div>
+      <div class="split" style="--i:4">
+        <div class="res warn"><span class="lbl">لا</span><br>رأي متحفظ<small>Qualified: باستثناء كذا</small></div>
+        <div class="down">نعم: كمّل للسؤال اللي تحت ↓</div>
+      </div>
+      <div class="tn q" style="--i:5">سؤال ٣: إيه نوع المشكلة؟<small>ده اللي بيفرّق بين الرأيين الأخيرين</small></div>
+      <div class="split" style="--i:6">
+        <div class="res bad"><span class="lbl">رقم غلط موجود فعلاً</span><br>رأي معاكس<small>Adverse: القوائم مش معبّرة بشكل عادل</small></div>
+        <div class="res bad"><span class="lbl">دليل ما اتجمعش</span><br>امتناع عن الرأي<small>Disclaimer: ما عنديش أساس أقول بيه رأي</small></div>
+      </div>
+    </div>
+
+    <p class="small" style="margin-top:14px"><b>الجدول السريع:</b> الأنواع الأربعة في جدول واحد.</p>
+    <table class="matrix">
+      <tr><th></th><th>مش منتشرة</th><th>منتشرة</th></tr>
+      <tr><th class="side">رقم غلط موجود فعلاً</th><td class="w">متحفظ</td><td class="b">معاكس</td></tr>
+      <tr><th class="side">دليل ما اتجمعش</th><td class="w">متحفظ</td><td class="b">امتناع</td></tr>
+    </table>
+    <p class="small" style="margin-top:8px">ولو المشكلة مش مادية أصلاً، الرأي بيفضل غير متحفظ حتى لو فيه غلط صغير.</p>
+  </div>
+
+  <div class="ex">
+    <div class="card"><p class="tagline">غير متحفظ</p><p>شركة سجلت مصروف 500 جنيه في البند الغلط. المبلغ صغير ومش هيغيّر قرار حد، فالرأي نظيف.</p></div>
+    <div class="card"><p class="tagline" style="color:var(--warn)">متحفظ (باستثناء)</p><p>جرد المخزون ما حضرش، والمخزون حوالي 20% من الأصول. المشكلة مادية بس محصورة في المخزون، فالرأي متحفظ عليه.</p></div>
+    <div class="card"><p class="tagline" style="color:var(--bad)">معاكس</p><p>شركة سجلت فواتير مبيعات وهمية طول السنة. الغلط موجود فعلاً وأثره على الربح والمديونيات وكل القوائم، فالرأي معاكس.</p></div>
+    <div class="card"><p class="tagline" style="color:var(--bad)">امتناع</p><p>حريق أتلف السجلات والمستندات كلها. ما قدرتش أتحقق من أغلب الأرصدة، فما بديش رأي.</p></div>
+  </div>
+  <p class="small" style="margin-top:8px">الأمثلة دي توضيحية، مش حالات حقيقية.</p>
+
+  <div class="take"><b>الخلاصة</b>
+    <p>الرأي بيتعدل بسؤالين: هل المشكلة مادية؟ وهل هي منتشرة؟ المتحفظ لما تكون مادية ومحصورة، والمعاكس أو الامتناع لما تكون منتشرة.</p>
+  </div>
+  <details class="check">
+    <summary>اختبر نفسك: إيه الفرق بين الرأي المعاكس والامتناع؟</summary>
+    <p>المعاكس: عندي دليل إن القوائم غلط بشكل منتشر، وبقوله صراحةً. الامتناع: معنديش دليل كافٍ أقول بيه أي حاجة، فما بقدمش رأي أصلاً.</p>
+  </details>
