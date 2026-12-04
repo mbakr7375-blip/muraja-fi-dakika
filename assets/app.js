@@ -442,13 +442,33 @@
     return box;
   }
 
-  // "Continue where you stopped" button, if there is a last place.
-  function continueButton() {
-    if (!S.lastRoute || S.lastRoute === '#/road') return null;
-    var b = el('button', 'btn primary cont', '▶ كمّل من آخر مكان وقفت فيه');
+  // One entry point: continue the last place, else the next unread lesson.
+  function startPlan() {
+    if (S.lastRoute && S.lastRoute !== '#/road') {
+      return { fresh: false, href: S.lastRoute, label: 'كمّل من آخر مكان وقفت فيه', hint: 'هترجع لنفس الصفحة اللي كنت فيها.' };
+    }
+    var next = null;
+    M.stages.forEach(function (st, i) {
+      if (next || !stageUnlocked(i)) return;
+      stageLessons(st).forEach(function (it) { if (!next && !S.done[it.id]) next = it; });
+    });
+    var fresh = Object.keys(S.done).length === 0;
+    if (next) {
+      return { fresh: fresh, href: '#/lessons/' + next.id, label: fresh ? 'ابدأ أول درس' : 'كمّل الدرس الجاي', hint: next.standard + ' · ' + next.title };
+    }
+    return { fresh: false, href: '#/lessons', label: 'راجع من الأول', hint: 'كل الدروس اتقرت. تقدر ترجع لأي درس أو كارت.' };
+  }
+  function startCard() {
+    var p = startPlan();
+    var box = el('section', 'box start');
+    box.appendChild(el('h2', 'start-title', p.fresh ? 'ابدأ من هنا' : 'كمّل من هنا'));
+    box.appendChild(el('p', 'small muted', p.hint));
+    var b = el('button', 'btn primary cont', '▶ ' + p.label);
     b.type = 'button';
-    b.addEventListener('click', function () { location.hash = S.lastRoute; });
-    return b;
+    b.addEventListener('click', function () { location.hash = p.href; });
+    box.appendChild(b);
+    box.appendChild(el('p', 'small muted', 'المسار تحت بيوضح الترتيب كله.'));
+    return box;
   }
 
   // Progress ring with the stage number in the middle.
@@ -492,12 +512,7 @@
   }
   var selStage = null;
   function renderRoad() {
-    var cont = continueButton();
-    if (cont) {
-      var row0 = el('div', 'btn-row');
-      row0.appendChild(cont);
-      view.appendChild(row0);
-    }
+    view.appendChild(startCard());
     var ch = challengeBox();
     if (ch) view.appendChild(ch);
     var hero = el('div', 'hero');
