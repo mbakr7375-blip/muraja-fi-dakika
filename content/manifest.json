@@ -921,6 +921,7 @@
   {
    "id": "fin-income",
    "type": "lesson",
+   "level": "طالب",
    "icon": "📊",
    "title": "قائمة الدخل: الربح بيتحسب إزاي؟",
    "standard": "القوائم المالية",
@@ -935,6 +936,7 @@
   {
    "id": "fin-cash",
    "type": "lesson",
+   "level": "طالب",
    "icon": "📊",
    "title": "قائمة التدفقات النقدية: الفلوس الحقيقية",
    "standard": "القوائم المالية",
@@ -949,6 +951,7 @@
   {
    "id": "fin-bs",
    "type": "lesson",
+   "level": "طالب",
    "icon": "📊",
    "title": "الميزانية: صورة الشركة في يوم معين",
    "standard": "القوائم المالية",
@@ -963,6 +966,7 @@
   {
    "id": "fin-bridge",
    "type": "lesson",
+   "level": "طالب",
    "icon": "📊",
    "title": "من القوائم الثلاثة لتقرير المراجع",
    "standard": "القوائم المالية",
@@ -977,6 +981,7 @@
   {
    "id": "lesson-esa-200",
    "type": "lesson",
+   "level": "مراجع جديد",
    "icon": "🧭",
    "title": "الأهداف العامة للمراجع",
    "standard": "ESA 200",
@@ -992,6 +997,7 @@
   {
    "id": "lesson-esa-210",
    "type": "lesson",
+   "level": "مراجع جديد",
    "icon": "🧭",
    "title": "شروط التكليف: الاتفاق قبل الشغل",
    "standard": "ESA 210",
@@ -1004,6 +1010,7 @@
   {
    "id": "lesson-esa-220",
    "type": "lesson",
+   "level": "مراجع جديد",
    "icon": "🧭",
    "title": "جودة المراجعة على مستوى التكليف",
    "standard": "ESA 220",
@@ -1016,6 +1023,7 @@
   {
    "id": "lesson-esa-300",
    "type": "lesson",
+   "level": "مراجع جديد",
    "icon": "🧭",
    "title": "تخطيط المراجعة",
    "standard": "ESA 300",
@@ -1031,6 +1039,7 @@
   {
    "id": "lesson-esa-240",
    "type": "lesson",
+   "level": "مراجع خبرة",
    "icon": "🔍",
    "title": "مسؤوليات المراجع في الغش",
    "standard": "ESA 240",
@@ -1046,6 +1055,7 @@
   {
    "id": "lesson-esa-250",
    "type": "lesson",
+   "level": "مراجع خبرة",
    "icon": "🔍",
    "title": "القوانين واللوائح",
    "standard": "ESA 250",
@@ -1061,6 +1071,7 @@
   {
    "id": "lesson-esa-315",
    "type": "lesson",
+   "level": "مراجع جديد",
    "icon": "🔍",
    "title": "تحديد وتقييم مخاطر التحريف الجوهري",
    "standard": "ESA 315",
@@ -1076,6 +1087,7 @@
   {
    "id": "lesson-esa-320",
    "type": "lesson",
+   "level": "مراجع جديد",
    "icon": "🔍",
    "title": "الأهمية النسبية",
    "standard": "ESA 320",
@@ -1091,6 +1103,7 @@
   {
    "id": "lesson-esa-330",
    "type": "lesson",
+   "level": "مراجع جديد",
    "icon": "🛠️",
    "title": "ردود المراجع على المخاطر المقدرة",
    "standard": "ESA 330",
@@ -1106,6 +1119,7 @@
   {
    "id": "lesson-esa-500",
    "type": "lesson",
+   "level": "مراجع جديد",
    "icon": "🛠️",
    "title": "أدلة المراجعة",
    "standard": "ESA 500",
@@ -1121,6 +1135,7 @@
   {
    "id": "lesson-esa-505",
    "type": "lesson",
+   "level": "مراجع جديد",
    "icon": "🛠️",
    "title": "المصادقات الخارجية",
    "standard": "ESA 505",
@@ -1136,6 +1151,7 @@
   {
    "id": "lesson-esa-520",
    "type": "lesson",
+   "level": "مراجع جديد",
    "icon": "🛠️",
    "title": "الإجراءات التحليلية",
    "standard": "ESA 520",
@@ -1151,6 +1167,7 @@
   {
    "id": "lesson-esa-530",
    "type": "lesson",
+   "level": "مراجع جديد",
    "icon": "🛠️",
    "title": "المراجعة بالعينة",
    "standard": "ESA 530",
@@ -1165,6 +1182,7 @@
   {
    "id": "lesson-esa-540",
    "type": "lesson",
+   "level": "مراجع خبرة",
    "icon": "🛠️",
    "title": "التقديرات المحاسبية",
    "standard": "ESA 540",
@@ -1180,6 +1198,7 @@
   {
    "id": "lesson-esa-230",
    "type": "lesson",
+   "level": "مراجع جديد",
    "icon": "⚖️",
    "title": "توثيق أعمال المراجعة",
    "standard": "ESA 230",
@@ -1192,6 +1211,7 @@
   {
    "id": "lesson-esa-450",
    "type": "lesson",
+   "level": "مراجع خبرة",
    "icon": "⚖️",
    "title": "التحريفات اللي اتلقت أثناء المراجعة",
    "standard": "ESA 450",
@@ -1207,6 +1227,7 @@
   {
    "id": "lesson-esa-560",
    "type": "lesson",
+   "level": "مراجع خبرة",
    "icon": "⚖️",
    "title": "الأحداث اللاحقة",
    "standard": "ESA 560",
@@ -1222,6 +1243,7 @@
   {
    "id": "lesson-esa-570",
    "type": "lesson",
+   "level": "مراجع خبرة",
    "icon": "⚖️",
    "title": "مبدأ الاستمرارية",
    "standard": "ESA 570",
@@ -1237,6 +1259,7 @@
   {
    "id": "lesson-esa-580",
    "type": "lesson",
+   "level": "مراجع خبرة",
    "icon": "⚖️",
    "title": "الإقرارات المكتوبة",
    "standard": "ESA 580",
@@ -1249,6 +1272,7 @@
   {
    "id": "lesson-esa-700",
    "type": "lesson",
+   "level": "مراجع جديد",
    "icon": "📝",
    "title": "تقرير المراجع على مجموعة كاملة من القوائم",
    "standard": "ESA 700",
@@ -1261,6 +1285,7 @@
   {
    "id": "lesson-esa-705",
    "type": "lesson",
+   "level": "مراجع خبرة",
    "icon": "📝",
    "title": "تعديل الرأي في التقرير",
    "standard": "ESA 705",
@@ -1276,6 +1301,7 @@
   {
    "id": "lesson-esa-706",
    "type": "lesson",
+   "level": "مراجع خبرة",
    "icon": "📝",
    "title": "فقرات التأكيد وأمور أخرى",
    "standard": "ESA 706",
@@ -1291,6 +1317,7 @@
   {
    "id": "lesson-esa-720",
    "type": "lesson",
+   "level": "مراجع خبرة",
    "icon": "📝",
    "title": "المعلومات الأخرى في المستندات",
    "standard": "ESA 720",

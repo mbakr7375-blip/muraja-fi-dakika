@@ -615,6 +615,47 @@
     return { seen: seen, pct: st.links.length ? Math.round(seen / st.links.length * 100) : 0 };
   }
   var selStage = null;
+  // ---------- learning level filter (طالب / مراجع جديد / مراجع خبرة) ----------
+  var LEVELS_AR = ['طالب', 'مراجع جديد', 'مراجع خبرة'];
+  var selLevel = 'all';
+  try { var sl = localStorage.getItem('muraja-level'); if (sl === 'all' || LEVELS_AR.indexOf(sl) >= 0) selLevel = sl; } catch (e) { selLevel = 'all'; }
+  function levelOf(id) {
+    var it = ITEMS[id];
+    if (!it) return null;
+    if (it.level) return it.level;
+    if (it.type === 'card' && it.standard) {
+      var les = lessonItems().filter(function (x) { return x.standard === it.standard; })[0];
+      return les ? les.level || null : null;
+    }
+    return null;
+  }
+  function levelMatch(id) {
+    if (selLevel === 'all') return true;
+    var lv = levelOf(id);
+    return !lv || lv === selLevel;
+  }
+  function levelBar() {
+    var bar = el('div', 'lvl-bar');
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'فلتر المستوى');
+    [['all', 'الكل']].concat(LEVELS_AR.map(function (x) { return [x, x]; })).forEach(function (o) {
+      var b = el('button', 'lvl-btn' + (selLevel === o[0] ? ' on' : ''), o[1]);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', selLevel === o[0] ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        selLevel = o[0];
+        try { localStorage.setItem('muraja-level', selLevel); } catch (e) { /* keep for this visit */ }
+        Array.prototype.forEach.call(bar.children, function (x) {
+          var on = x === b;
+          x.classList.toggle('on', on);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        if (typeof renderRoadDetail === 'function') renderRoadDetail();
+      });
+      bar.appendChild(b);
+    });
+    return bar;
+  }
   // ---------- latest updates (from content/changelog.json) ----------
   function updatesBox() {
     var box = el('section', 'box updates');
@@ -713,6 +754,7 @@
     view.appendChild(trail);
     var detail = el('div', 'road-detail');
     detail.id = 'roadDetail';
+    view.appendChild(levelBar());
     view.appendChild(detail);
     renderRoadDetail();
     view.appendChild(el('p', 'muted small', 'المعايير اللي مش في المحطات دي موجودة في الكروت والمكتبة.'));
@@ -737,9 +779,11 @@
       if (!stageUnlocked(idx)) {
         body.appendChild(el('p', 'small', 'المحطة دي لسه مقفولة. خلص دروس المحطة اللي قبلها عشان تفتحها.'));
       } else {
-        body.appendChild(el('p', 'prog', 'شفت ' + sv2.seen + ' من ' + i.links.length + ' حاجة هنا (' + sv2.pct + '%)'));
+        var shown = i.links.filter(levelMatch);
+        body.appendChild(el('p', 'prog', 'شفت ' + sv2.seen + ' من ' + i.links.length + ' حاجة هنا (' + sv2.pct + '%)' + (selLevel !== 'all' ? ' · المعروض لمستوى ' + selLevel + ': ' + shown.length : '')));
         var list = el('div', 'list');
-        i.links.forEach(function (id) { list.appendChild(linkChip(id, ITEMS[id] && ITEMS[id].type === 'card' ? 'std' : '')); });
+        shown.forEach(function (id) { list.appendChild(linkChip(id, ITEMS[id] && ITEMS[id].type === 'card' ? 'std' : '')); });
+        if (!shown.length) list.appendChild(el('p', 'small muted', 'مفيش حاجة في المحطة دي لمستوى ده. جرّب مستوى تاني.'));
         body.appendChild(list);
       }
       card.appendChild(body);
@@ -845,6 +889,7 @@
         var t = el('span', 'lt');
         t.appendChild(el('b', '', it.standard));
         t.appendChild(el('span', 'small', it.title));
+        if (it.level) t.appendChild(el('span', 'lv-tag', it.level));
         b.appendChild(t);
         b.appendChild(el('span', 'small done-tag', S.done[it.id] ? 'اتقرا' : ''));
         b.addEventListener('click', function () { location.hash = '#/lessons/' + it.id; });
