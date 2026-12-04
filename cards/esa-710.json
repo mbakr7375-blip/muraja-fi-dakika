@@ -1,0 +1,18 @@
+{
+  "standard": "ESA 710",
+  "title_en": "Comparative Information",
+  "title_ar": "المعلومات المقارنة",
+  "title_ar_status": "عنوان عربي من عندنا، غير متحقق من نص القرار",
+  "edition": "2025 (قرار رئيس مجلس الوزراء رقم 3725 لسنة 2025)",
+  "effective": "السنوات المالية اللي تبدأ في 1 يناير 2027 أو بعده",
+  "study_aid_note": "أداة مذاكرة، مش النص الرسمي. الملخص صياغة بكلامنا من هدف المعيار.",
+  "objective_en": "The auditor gets evidence on whether the comparative information meets the framework's requirements and is fairly presented, and reports on it.",
+  "objective_ar": "المراجع بيحصل على أدلة إن المعلومات المقارنة مستوفية متطلبات الإطار المحاسبي ومعروضة بشكل عادل، ويقدم تقريره عنها.",
+  "objective_status": "رقم الفقرة متضارب (5 في جدول المحتويات و2 في المتن)",
+  "unverified": [
+    "المتطلبات الرئيسية من جدول المحتويات، مش متحققة فقرة فقرة",
+    "مقارنة بنص ISA الإنجليزي لم تتم",
+    "رقم فقرة الهدف: 5 في جدول المحتويات و2 في المتن، لسه مش متأكد أيهم الصح"
+  ],
+  "source": "https://fra.gov.eg/wp-content/uploads/2025/10/3725-2025.pdf"
+}

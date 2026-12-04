@@ -1,0 +1,17 @@
+{
+  "standard": "ESA 580",
+  "title_en": "Written Representations",
+  "title_ar": "إقرارات الإدارة",
+  "title_ar_status": "مؤكد من عنوان القرار (فهرس القرار، ممكن يكون فيه خطأ كتابة)",
+  "edition": "2025 (قرار رئيس مجلس الوزراء رقم 3725 لسنة 2025)",
+  "effective": "السنوات المالية اللي تبدأ في 1 يناير 2027 أو بعده",
+  "study_aid_note": "أداة مذاكرة، مش النص الرسمي. الملخص صياغة بكلامنا من هدف المعيار.",
+  "objective_en": "The auditor gets written representations from management, and from those charged with governance where needed, supports other evidence with them, and responds properly when they are given or not given.",
+  "objective_ar": "المراجع بيحصل على إقرارات مكتوبة من الإدارة، ومن المكلفين بالحوكمة لو لزم، ويدعم بيها باقي الأدلة، ويتصرف صح لو الإقرارات اتقدمت أو اتطلبت وما اتقدمتش.",
+  "objective_status": "مقروء من نص القرار (الهدف 6)",
+  "unverified": [
+    "المتطلبات الرئيسية من جدول المحتويات، مش متحققة فقرة فقرة",
+    "مقارنة بنص ISA الإنجليزي لم تتم"
+  ],
+  "source": "https://fra.gov.eg/wp-content/uploads/2025/10/3725-2025.pdf"
+}

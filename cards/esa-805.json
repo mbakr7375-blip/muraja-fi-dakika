@@ -1,0 +1,17 @@
+{
+  "standard": "ESA 805",
+  "title_en": "Special Considerations: A Single Financial Statement or a Specific Element",
+  "title_ar": "اعتبارات خاصة: قائمة مالية واحدة أو عنصر أو حساب أو بند محدد",
+  "title_ar_status": "عنوان عربي من عندنا، غير متحقق من نص القرار",
+  "edition": "2025 (قرار رئيس مجلس الوزراء رقم 3725 لسنة 2025)",
+  "effective": "السنوات المالية اللي تبدأ في 1 يناير 2027 أو بعده",
+  "study_aid_note": "أداة مذاكرة، مش النص الرسمي. الملخص صياغة بكلامنا من هدف المعيار.",
+  "objective_en": "When auditing a single financial statement, or a specific element, account or item of one, the auditor applies the standards with special considerations for accepting, planning and performing, and forming an opinion and reporting.",
+  "objective_ar": "لما المراجع يدقق قائمة مالية واحدة، أو عنصر أو حساب أو بند محدد من قائمة، بيطبق معايير المراجعة مع اعتبارات خاصة للقبول والتخطيط والتنفيذ وتكوين الرأي والتقرير.",
+  "objective_status": "مقروء من نص القرار (الهدف 5)",
+  "unverified": [
+    "المتطلبات الرئيسية من جدول المحتويات، مش متحققة فقرة فقرة",
+    "مقارنة بنص ISA الإنجليزي لم تتم"
+  ],
+  "source": "https://fra.gov.eg/wp-content/uploads/2025/10/3725-2025.pdf"
+}

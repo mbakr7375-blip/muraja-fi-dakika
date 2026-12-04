@@ -1,0 +1,17 @@
+{
+  "standard": "ESA 510",
+  "title_en": "Initial Audit Engagements: Opening Balances",
+  "title_ar": "عمليات المراجعة الأولى: الأرصدة الافتتاحية",
+  "title_ar_status": "مؤكد من عنوان القرار (فهرس القرار، ممكن يكون فيه خطأ كتابة)",
+  "edition": "2025 (قرار رئيس مجلس الوزراء رقم 3725 لسنة 2025)",
+  "effective": "السنوات المالية اللي تبدأ في 1 يناير 2027 أو بعده",
+  "study_aid_note": "أداة مذاكرة، مش النص الرسمي. الملخص صياغة بكلامنا من هدف المعيار.",
+  "objective_en": "The auditor gets evidence on opening balances, and on whether the accounting policies are applied consistently from one period to the next.",
+  "objective_ar": "المراجع بيتأكد من الأرصدة الافتتاحية (أول المدة)، ومن إن السياسات المحاسبية متطبقة بثبات من فترة للتانية.",
+  "objective_status": "مقروء من نص القرار (الهدف 3)",
+  "unverified": [
+    "المتطلبات الرئيسية من جدول المحتويات، مش متحققة فقرة فقرة",
+    "مقارنة بنص ISA الإنجليزي لم تتم"
+  ],
+  "source": "https://fra.gov.eg/wp-content/uploads/2025/10/3725-2025.pdf"
+}

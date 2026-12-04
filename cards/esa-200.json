@@ -1,0 +1,17 @@
+{
+  "standard": "ESA 200",
+  "title_en": "Overall Objectives of the Independent Auditor",
+  "title_ar": "الأهداف العامة للمراجع المستقل",
+  "title_ar_status": "مؤكد من عنوان القرار (فهرس القرار، ممكن يكون فيه خطأ كتابة)",
+  "edition": "2025 (قرار رئيس مجلس الوزراء رقم 3725 لسنة 2025)",
+  "effective": "السنوات المالية اللي تبدأ في 1 يناير 2027 أو بعده",
+  "study_aid_note": "أداة مذاكرة، مش النص الرسمي. الملخص صياغة بكلامنا من هدف المعيار.",
+  "objective_en": "The auditor obtains reasonable assurance that the financial statements as a whole are free from material misstatement, and reports on them; where that cannot be reached, the auditor disclaims or withdraws.",
+  "objective_ar": "المراجع بيوصل لتأكيد معقول إن القوائم المالية ككل خالية من تحريف جوهري، وبيقدم تقريره على هذا الأساس. ولو مقدرش يوصل لكده، بيمتنع عن إبداء الرأي أو ينسحب.",
+  "objective_status": "مقروء من نص القرار (الهدف 11-12)",
+  "unverified": [
+    "المتطلبات الرئيسية من جدول المحتويات، مش متحققة فقرة فقرة",
+    "مقارنة بنص ISA الإنجليزي لم تتم"
+  ],
+  "source": "https://fra.gov.eg/wp-content/uploads/2025/10/3725-2025.pdf"
+}

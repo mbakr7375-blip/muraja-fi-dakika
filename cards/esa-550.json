@@ -1,0 +1,18 @@
+{
+  "standard": "ESA 550",
+  "title_en": "Related Parties",
+  "title_ar": "الأطراف ذات العلاقة",
+  "title_ar_status": "مؤكد من عنوان القرار (فهرس القرار، ممكن يكون فيه خطأ كتابة)",
+  "edition": "2025 (قرار رئيس مجلس الوزراء رقم 3725 لسنة 2025)",
+  "effective": "السنوات المالية اللي تبدأ في 1 يناير 2027 أو بعده",
+  "study_aid_note": "أداة مذاكرة، مش النص الرسمي. الملخص صياغة بكلامنا من هدف المعيار.",
+  "objective_en": "The auditor understands related-party relationships and transactions enough to assess the risks they create, and checks whether they are identified and disclosed properly where the framework requires it.",
+  "objective_ar": "المراجع بيفهم علاقات وتعاملات الأطراف ذات العلاقة كفاية، ويقيّم المخاطر اللي بتسببها، ويتأكد إنها اتسجلت واتعرضت صح لو الإطار المحاسبي بيطلب كده.",
+  "objective_status": "مقروء من نص القرار، لكن رقم الفقرة متضارب (9 في المتن و8 في جدول المحتويات)",
+  "unverified": [
+    "المتطلبات الرئيسية من جدول المحتويات، مش متحققة فقرة فقرة",
+    "مقارنة بنص ISA الإنجليزي لم تتم",
+    "رقم فقرة الهدف: 9 في المتن و8 في جدول المحتويات، لسه مش متأكد أيهم الصح"
+  ],
+  "source": "https://fra.gov.eg/wp-content/uploads/2025/10/3725-2025.pdf"
+}

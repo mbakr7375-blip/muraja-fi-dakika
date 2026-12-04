@@ -1,0 +1,17 @@
+{
+  "standard": "ESA 620",
+  "title_en": "Using the Work of an Auditor's Expert",
+  "title_ar": "الاستعانة بعمل خبير المراقب",
+  "title_ar_status": "عنوان عربي من عندنا، غير متحقق من نص القرار",
+  "edition": "2025 (قرار رئيس مجلس الوزراء رقم 3725 لسنة 2025)",
+  "effective": "السنوات المالية اللي تبدأ في 1 يناير 2027 أو بعده",
+  "study_aid_note": "أداة مذاكرة، مش النص الرسمي. الملخص صياغة بكلامنا من هدف المعيار.",
+  "objective_en": "The auditor decides whether to use the work of an expert the auditor engaged, and whether that expert's work is adequate for the audit.",
+  "objective_ar": "المراجع بيقرر هل يستخدم شغل خبير استعان بيه، وهل شغله كافي لأغراض المراجعة.",
+  "objective_status": "مقروء من نص القرار (الهدف 5)",
+  "unverified": [
+    "المتطلبات الرئيسية من جدول المحتويات، مش متحققة فقرة فقرة",
+    "مقارنة بنص ISA الإنجليزي لم تتم"
+  ],
+  "source": "https://fra.gov.eg/wp-content/uploads/2025/10/3725-2025.pdf"
+}

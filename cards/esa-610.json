@@ -1,0 +1,17 @@
+{
+  "standard": "ESA 610",
+  "title_en": "Using the Work of Internal Auditors",
+  "title_ar": "استخدام عمل المراجعة الداخلية",
+  "title_ar_status": "عنوان عربي من عندنا، غير متحقق من نص القرار",
+  "edition": "2025 (قرار رئيس مجلس الوزراء رقم 3725 لسنة 2025)",
+  "effective": "السنوات المالية اللي تبدأ في 1 يناير 2027 أو بعده",
+  "study_aid_note": "أداة مذاكرة، مش النص الرسمي. الملخص صياغة بكلامنا من هدف المعيار.",
+  "objective_en": "The auditor decides whether and how far to use the work of the internal audit function or direct help from internal auditors; if used, the auditor directs, supervises and reviews that work.",
+  "objective_ar": "المراجع بيقرر هل يستخدم شغل المراجعة الداخلية، ولحد فين، أو يستعين بمراجعين داخليين في المساعدة المباشرة؛ ولو استخدمه، بيوجّه الشغل ويراقبه ويراجعه.",
+  "objective_status": "مقروء من نص القرار (الهدف 13)",
+  "unverified": [
+    "المتطلبات الرئيسية من جدول المحتويات، مش متحققة فقرة فقرة",
+    "مقارنة بنص ISA الإنجليزي لم تتم"
+  ],
+  "source": "https://fra.gov.eg/wp-content/uploads/2025/10/3725-2025.pdf"
+}

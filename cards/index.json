@@ -1,8 +1,14 @@
 {
   "note": "أداة مذاكرة، مش النص الرسمي. الملخص صياغة بكلامنا من هدف المعيار.",
   "source": "https://fra.gov.eg/wp-content/uploads/2025/10/3725-2025.pdf",
-  "checked": "2026-12-03",
+  "checked": "2026-12-04",
   "cards": [
+    {
+      "standard": "ESA 200",
+      "title_ar": "الأهداف العامة للمراجع المستقل",
+      "file": "cards/esa-200.json",
+      "objective_status": "مقروء من نص القرار (الهدف 11-12)"
+    },
     {
       "standard": "ESA 210",
       "title_ar": "شروط التكليف بعمليات المراجعة",
@@ -22,10 +28,34 @@
       "objective_status": "مقروء من نص القرار (الهدف 5)"
     },
     {
+      "standard": "ESA 240",
+      "title_ar": "مسؤوليات المراجع المتعلقة بالغش",
+      "file": "cards/esa-240.json",
+      "objective_status": "مقروء من نص القرار (الهدف 11)"
+    },
+    {
+      "standard": "ESA 250",
+      "title_ar": "مراعاة القوانين واللوائح",
+      "file": "cards/esa-250.json",
+      "objective_status": "مقروء من نص القرار (الهدف 11)"
+    },
+    {
+      "standard": "ESA 260",
+      "title_ar": "التواصل مع المكلفين بالحوكمة",
+      "file": "cards/esa-260.json",
+      "objective_status": "مقروء من نص القرار (الهدف 9)"
+    },
+    {
       "standard": "ESA 265",
       "title_ar": "Communicating Deficiencies in Internal Control",
       "file": "cards/esa-265.json",
       "objective_status": "مقروء من نص القرار (الهدف 5)"
+    },
+    {
+      "standard": "ESA 300",
+      "title_ar": "التخطيط لمراجعة القوائم المالية",
+      "file": "cards/esa-300.json",
+      "objective_status": "مقروء من نص القرار (الهدف 4)"
     },
     {
       "standard": "ESA 315",
@@ -34,10 +64,22 @@
       "objective_status": "مؤكد من نص القرار (الهدف 11)"
     },
     {
+      "standard": "ESA 320",
+      "title_ar": "الأهمية النسبية في التخطيط والتنفيذ",
+      "file": "cards/esa-320.json",
+      "objective_status": "مقروء من نص القرار (الهدف 8)"
+    },
+    {
       "standard": "ESA 330",
       "title_ar": "إجراءات مراقب الحسابات تجاه المخاطر التي تم تقييمها",
       "file": "cards/esa-330.json",
       "objective_status": "مقروء من نص القرار (الهدف 3)"
+    },
+    {
+      "standard": "ESA 402",
+      "title_ar": "الاعتبارات المتعلقة بالمنشأة التي تستخدم جهة خدمة",
+      "file": "cards/esa-402.json",
+      "objective_status": "مقروء من نص القرار (الهدف 7)"
     },
     {
       "standard": "ESA 450",
@@ -52,10 +94,28 @@
       "objective_status": "مقروء من نص القرار (الهدف 4)"
     },
     {
+      "standard": "ESA 501",
+      "title_ar": "أدلة المراجعة: اعتبارات محددة لبنود مختارة",
+      "file": "cards/esa-501.json",
+      "objective_status": "مقروء من نص القرار (الهدف 3)"
+    },
+    {
       "standard": "ESA 505",
       "title_ar": "المصادقات الخارجية",
       "file": "cards/esa-505.json",
       "objective_status": "مقروء من نص القرار (الهدف 5)"
+    },
+    {
+      "standard": "ESA 510",
+      "title_ar": "عمليات المراجعة الأولى: الأرصدة الافتتاحية",
+      "file": "cards/esa-510.json",
+      "objective_status": "مقروء من نص القرار (الهدف 3)"
+    },
+    {
+      "standard": "ESA 520",
+      "title_ar": "الإجراءات التحليلية",
+      "file": "cards/esa-520.json",
+      "objective_status": "مقروء من نص القرار (الهدف 3)"
     },
     {
       "standard": "ESA 530",
@@ -70,10 +130,46 @@
       "objective_status": "مقروء من نص القرار (الهدف 11)"
     },
     {
+      "standard": "ESA 550",
+      "title_ar": "الأطراف ذات العلاقة",
+      "file": "cards/esa-550.json",
+      "objective_status": "مقروء من نص القرار، لكن رقم الفقرة متضارب (9 في المتن و8 في جدول المحتويات)"
+    },
+    {
+      "standard": "ESA 560",
+      "title_ar": "الأحداث اللاحقة",
+      "file": "cards/esa-560.json",
+      "objective_status": "مقروء من نص القرار (الهدف 4)"
+    },
+    {
+      "standard": "ESA 570",
+      "title_ar": "الاستمرارية",
+      "file": "cards/esa-570.json",
+      "objective_status": "مقروء من نص القرار (الهدف 9)"
+    },
+    {
+      "standard": "ESA 580",
+      "title_ar": "إقرارات الإدارة",
+      "file": "cards/esa-580.json",
+      "objective_status": "مقروء من نص القرار (الهدف 6)"
+    },
+    {
       "standard": "ESA 600",
       "title_ar": "اعتبارات خاصة - مراجعة القوائم المالية لمجموعة (بما في ذلك عمل مراقبي وحدات المجموعة)",
       "file": "cards/esa-600.json",
       "objective_status": "الهدف غير متأكد منه"
+    },
+    {
+      "standard": "ESA 610",
+      "title_ar": "استخدام عمل المراجعة الداخلية",
+      "file": "cards/esa-610.json",
+      "objective_status": "مقروء من نص القرار (الهدف 13)"
+    },
+    {
+      "standard": "ESA 620",
+      "title_ar": "الاستعانة بعمل خبير المراقب",
+      "file": "cards/esa-620.json",
+      "objective_status": "مقروء من نص القرار (الهدف 5)"
     },
     {
       "standard": "ESA 700",
@@ -92,6 +188,36 @@
       "title_ar": "Emphasis of Matter and Other Matter Paragraphs",
       "file": "cards/esa-706.json",
       "objective_status": "مؤكد من نص القرار (الهدف 6)"
+    },
+    {
+      "standard": "ESA 710",
+      "title_ar": "المعلومات المقارنة",
+      "file": "cards/esa-710.json",
+      "objective_status": "رقم الفقرة متضارب (5 في جدول المحتويات و2 في المتن)"
+    },
+    {
+      "standard": "ESA 720",
+      "title_ar": "المعلومات الأخرى",
+      "file": "cards/esa-720.json",
+      "objective_status": "مقروء من نص القرار (الهدف 11)"
+    },
+    {
+      "standard": "ESA 800",
+      "title_ar": "اعتبارات خاصة: القوائم المعدة وفقا لأطر ذات أغراض خاصة",
+      "file": "cards/esa-800.json",
+      "objective_status": "نص الهدف مقروء، لكن رقم الفقرة مش واضح في الاستخراج (غير متحقق)"
+    },
+    {
+      "standard": "ESA 805",
+      "title_ar": "اعتبارات خاصة: قائمة مالية واحدة أو عنصر أو حساب أو بند محدد",
+      "file": "cards/esa-805.json",
+      "objective_status": "مقروء من نص القرار (الهدف 5)"
+    },
+    {
+      "standard": "ESA 810",
+      "title_ar": "التقرير عن القوائم المالية الموجزة",
+      "file": "cards/esa-810.json",
+      "objective_status": "مقروء من نص القرار (الهدف 3)"
     }
   ]
 }

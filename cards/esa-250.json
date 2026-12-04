@@ -1,0 +1,17 @@
+{
+  "standard": "ESA 250",
+  "title_en": "Consideration of Laws and Regulations",
+  "title_ar": "مراعاة القوانين واللوائح",
+  "title_ar_status": "عنوان عربي من عندنا، غير متحقق من نص القرار",
+  "edition": "2025 (قرار رئيس مجلس الوزراء رقم 3725 لسنة 2025)",
+  "effective": "السنوات المالية اللي تبدأ في 1 يناير 2027 أو بعده",
+  "study_aid_note": "أداة مذاكرة، مش النص الرسمي. الملخص صياغة بكلامنا من هدف المعيار.",
+  "objective_en": "The auditor gets enough evidence on compliance with the laws and regulations that affect the financial statements, and considers the effect of any non-compliance the auditor finds.",
+  "objective_ar": "المراجع بيحصل على أدلة كافية إن القوانين واللوائح اللي بتأثر على القوائم المالية متراعاة، وبيشوف تأثير أي مخالفة يلاقيها.",
+  "objective_status": "مقروء من نص القرار (الهدف 11)",
+  "unverified": [
+    "المتطلبات الرئيسية من جدول المحتويات، مش متحققة فقرة فقرة",
+    "مقارنة بنص ISA الإنجليزي لم تتم"
+  ],
+  "source": "https://fra.gov.eg/wp-content/uploads/2025/10/3725-2025.pdf"
+}

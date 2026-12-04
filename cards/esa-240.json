@@ -1,0 +1,17 @@
+{
+  "standard": "ESA 240",
+  "title_en": "The Auditor's Responsibilities Relating to Fraud",
+  "title_ar": "مسؤوليات المراجع المتعلقة بالغش",
+  "title_ar_status": "عنوان عربي من عندنا، غير متحقق من نص القرار",
+  "edition": "2025 (قرار رئيس مجلس الوزراء رقم 3725 لسنة 2025)",
+  "effective": "السنوات المالية اللي تبدأ في 1 يناير 2027 أو بعده",
+  "study_aid_note": "أداة مذاكرة، مش النص الرسمي. الملخص صياغة بكلامنا من هدف المعيار.",
+  "objective_en": "The auditor identifies and assesses the risks of material misstatement due to fraud, gets enough evidence on them by responding to them, and acts appropriately when fraud or suspected fraud comes up.",
+  "objective_ar": "المراجع بيحدد ويقيّم مخاطر التحريف الجوهري بسبب الغش، ويرد على المخاطر دي بأدلة كافية، ويتصرف صح لو ظهر غش أو شبهة غش.",
+  "objective_status": "مقروء من نص القرار (الهدف 11)",
+  "unverified": [
+    "المتطلبات الرئيسية من جدول المحتويات، مش متحققة فقرة فقرة",
+    "مقارنة بنص ISA الإنجليزي لم تتم"
+  ],
+  "source": "https://fra.gov.eg/wp-content/uploads/2025/10/3725-2025.pdf"
+}
