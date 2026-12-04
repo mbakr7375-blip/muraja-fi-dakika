@@ -401,6 +401,221 @@
           ]
         }
       }
+    },
+    {
+      "id": "juhayna",
+      "name": "جهينة للصناعات الغذائية",
+      "name_en": "Juhayna Food Industries (An Egyptian Joint Stock Company)",
+      "listing": "مدرجة في البورصة المصرية",
+      "report": "القوائم المالية المجمعة للسنة المالية المنتهية في 31 ديسمبر 2025 مع تقرير المراجع",
+      "source": "https://www.juhayna.com/app/uploads/2026/03/JFI-English-Cons-FS-YE-2025.pdf",
+      "source_label": "القوائم المالية المجمعة 2025 بالإنجليزي (PDF) على موقع جهينة، قسم المستثمرين",
+      "pages": "قائمة المركز المالي صفحة 1، والدخل صفحة 2، والتدفقات النقدية صفحة 5 (بالترقيم المطبوع في التقرير)",
+      "unit": "بالجنيه المصري (جنيه كامل، مش ألف)",
+      "cols": ["31 ديسمبر 2025", "31 ديسمبر 2024"],
+      "honesty": ["النسخة المنشورة ترجمة من العربي، والأسماء معروضة زي ما هي في الترجمة الإنجليزية.", "قائمة المركز المالي منشورة كصورة مش نص، فقرأنا الأرقام بالعين، وجمعنا الإجماليات وطابقت كلها المكتوب.", "في قائمة التدفقات النقدية، النقدية آخر السنة مكتوبة 1,091,756,742 وفي المركز المالي 1,091,755,742. فرق جنيه واحد في التقرير المنشور نفسه، وعرضنا الرقمين زي ما هما.", "في إجمالي بندين فرق جنيه واحد بسبب التقريب في التقرير نفسه، وعرضنا الإجمالي المكتوب.", "بعض السطور في التدفقات أسماؤها أو إشاراتها غريبة في التقرير (زي 'Paid of rental installment' بإشارة موجبة، وسطر 'Investment measured at amortised cost' مكرر)، عرضناها زي ما هي.", "السطور اللي كانت شرطة في التقرير اتكتبت صفر، وربحية السهم والإيضاحات مش معروضة هنا."],
+      "statements": {
+        "pl": {
+          "title": "قائمة الدخل",
+          "title_en": "Consolidated Statement of Profit or Loss",
+          "groups": [
+            {
+              "lesson": "fin-income",
+              "lines": [
+                ["Net sales", 29984446222, 24302616048],
+                ["Cost of sales", -23103562055, -16912916624],
+                ["Gross profit", 6880884167, 7389699424, "t"],
+                ["Other operating income", 325638100, 332938371],
+                ["Selling and distribution expenses", -2736787707, -2159669231],
+                ["General and administrative expenses", -831126207, -659201157],
+                ["Net (losses) of trade and other receivables", 7156493, -3081048],
+                ["Other expenses", -72472752, -207708844],
+                ["Results from operating activities", 3573292094, 4692977515, "t"],
+                ["Share of net (loss)/profit of equity accounted investees", 0, 2355482],
+                ["Net finance (cost)", -1168793931, -596428158],
+                ["Loss on sale of investment at fair value through profit or loss", 0, -522059933],
+                ["Net profit for the year before income tax", 2404498163, 3576844906, "t"],
+                ["Current income tax", -395997704, -779474208],
+                ["Deferred tax", -98405624, -61976182],
+                ["Net profit for the year after tax", 1910094835, 2735394516, "t"],
+                ["Attributable to owners of the company", 1909608115, 2735294169],
+                ["Attributable to non-controlling interests", 486720, 100347]
+              ]
+            }
+          ]
+        },
+        "sofp": {
+          "title": "قائمة المركز المالي",
+          "title_en": "Consolidated Statement of Financial Position",
+          "groups": [
+            {
+              "h": "Non-Current Assets",
+              "lesson": "fin-bs",
+              "lines": [
+                ["Property, plant and equipment", 5175562196, 3886899018],
+                ["Projects under construction", 2722175926, 1511945561],
+                ["Biological assets", 574493531, 445704631],
+                ["Equity accounted investees", 0, 18025552],
+                ["Investment measured at amortised cost", 109946586, 0],
+                ["Right-of-use assets", 184421330, 93038704],
+                ["Goodwill", 97092890, 97092890],
+                ["Other long-term asset", 690785, 699057],
+                ["Non-current assets", 8864383244, 6053405413, "t"]
+              ]
+            },
+            {
+              "h": "Current Assets",
+              "lesson": "fin-bs",
+              "lines": [
+                ["Inventory", 5815744221, 4177070922],
+                ["Trade and other receivables", 2033905286, 1501832833],
+                ["Due from related party", 0, 3421436],
+                ["Other biological assets", 66662132, 43487421],
+                ["Investment measured at amortised cost", 537771276, 0],
+                ["Cash and cash equivalents", 1091755742, 1811244599],
+                ["Current assets", 9545838657, 7537057211, "t"],
+                ["Total assets", 18410221901, 13590462624, "t"]
+              ]
+            },
+            {
+              "h": "Equity",
+              "lesson": "fin-bs",
+              "lines": [
+                ["Issued and paid-up capital", 1176756353, 941405082],
+                ["Legal reserve", 0, 742112963],
+                ["General reserve - issuance premium", 0, 330920428],
+                ["Other reserve", 259470145, 0],
+                ["Retained earnings", 6595203300, 4324257529],
+                ["Equity attributable to owners of the company", 8031429798, 6338696002, "t"],
+                ["Non-controlling interest", 1114421, 628468],
+                ["Total equity", 8032544219, 6339324470, "t"]
+              ]
+            },
+            {
+              "h": "Non-Current Liabilities",
+              "lesson": "fin-bs",
+              "lines": [
+                ["Loans", 1542076348, 578066880],
+                ["Lease contract liabilities", 156429712, 84041450],
+                ["Deferred tax liabilities", 509294125, 387421265],
+                ["Deferred income", 386954, 2199658],
+                ["Non-current liabilities", 2208187139, 1051729253, "t"]
+              ]
+            },
+            {
+              "h": "Current Liabilities",
+              "lesson": "fin-bs",
+              "lines": [
+                ["Provisions", 130598404, 228224163],
+                ["Bank credit facilities", 5330641186, 2909495624],
+                ["Creditors and other credit balances", 2343539038, 2006712301],
+                ["Income tax liabilities", 102308058, 712162570],
+                ["Due to related party", 28836424, 0],
+                ["Lease contract liabilities", 52958214, 67487158],
+                ["Loans", 178796516, 271503629],
+                ["Deferred income", 1812703, 3823456],
+                ["Current liabilities", 8169490543, 6199408901, "t"],
+                ["Total liabilities", 10377677682, 7251138154, "t"],
+                ["Total equity and liabilities", 18410221901, 13590462624, "t"]
+              ]
+            }
+          ]
+        },
+        "cf": {
+          "title": "قائمة التدفقات النقدية",
+          "title_en": "Consolidated Statement of Cash Flows",
+          "groups": [
+            {
+              "h": "Cash flows from operating activities: profit and adjustments",
+              "lesson": "fin-bridge",
+              "lines": [
+                ["Net profit for the year before income tax", 2404498163, 3576844906],
+                ["PPE depreciation", 477509751, 341260579],
+                ["Capital (gain)", -8213374, -89628064],
+                ["Amortization of biological wealth", 12720800, 33384102],
+                ["Amortization of productive plant wealth", 1935727, 1947617],
+                ["Cost of drying period", -157740179, -151511783],
+                ["Net profits in equity accounted investees", 0, -2355482],
+                ["Amortization of right of use", 30005734, 13222032],
+                ["Lease liabilities interest", 25294702, 20918645],
+                ["Biological wealth due to newborn", -30815000, -29497760],
+                ["Gain on sale of biological wealth", -46311098, -30325947],
+                ["Investment loss at fair value", 0, 522059933],
+                ["Reversal of decrease in inventory", -10159497, 0],
+                ["Foreign currencies exchange differences", 77548855, -160336394],
+                ["Interest income", -111532236, -45198872],
+                ["Reversal of decrease in fixed assets", 0, -10679293],
+                ["Finance interests and expenses", 1202777312, 781044779],
+                ["Subtotal of profit and adjustments (no label in the report)", 3867519660, 4771148998, "t"]
+              ]
+            },
+            {
+              "h": "Changes in working capital and payments",
+              "lesson": "fin-cash",
+              "lines": [
+                ["Inventories", -1628513802, -1393555744],
+                ["Biological assets - existing agriculture", -23174711, -13122081],
+                ["Trade and other receivables", -491287973, -666914471],
+                ["Due to related parties", 28836424, -17871750],
+                ["Creditors and other credit balances", 536799006, -254352083],
+                ["Dividends paid to employees", -199972269, -103276807],
+                ["Due from related parties", 3421436, -661272],
+                ["Change in assets held for sale", 0, 1610291],
+                ["Provisions", -97625759, 44694954],
+                ["Net cash flows from operating activities", 1996002012, 2367700035, "t"],
+                ["Income tax paid", -1218407657, -244358845],
+                ["Subtotal after income tax (no label in the report)", 777594355, 2123341191, "t"]
+              ]
+            },
+            {
+              "h": "Cash flows from investing activities",
+              "lesson": "fin-cash",
+              "lines": [
+                ["Acquisition of PPE and projects under construction", -2979726835, -2356922136],
+                ["Proceeds from sale of PPE", 4889833, 94144357],
+                ["Proceeds of lease liability (as printed)", -121388360, -67294238],
+                ["Proceeds from sale of biological wealth", 70384012, 73458040],
+                ["Payment to plant wealth", 0, -1440436],
+                ["Proceeds from compensation for livestock", 19264935, 15443882],
+                ["Proceeds from sale of productive plant wealth", 0, 3332837],
+                ["Payment to unproductive plant wealth", -44538194, -56280525],
+                ["Other non-current assets", 8272, -8271],
+                ["Acquisition adjustments", 0, -5788741],
+                ["Investment measured at amortised cost", -109946586, 0],
+                ["Investment measured at amortised cost", -537771276, 0],
+                ["Payments for the purchase of shares", 0, -831200397],
+                ["Proceeds from sale of shares", 0, 309140464],
+                ["Proceeds from investment of intercompany", -10049544, 0],
+                ["Net cash flows (used in) investing activities", -3708873743, -2823415164, "t"]
+              ]
+            },
+            {
+              "h": "Cash flows from financing activities",
+              "lesson": "fin-cash",
+              "lines": [
+                ["Net proceeds from credit facilities", 2421145562, 2565527309],
+                ["Paid of rental installment (as printed)", 32564616, 18803993],
+                ["(Payments for) bank loans", 868286450, -57934141],
+                ["Interest proceeds from deposits", 111532236, 45198872],
+                ["Gains from merged companies", 341010356, 0],
+                ["Finance interests and expenses paid", -1202777312, -781044779],
+                ["Dividends paid to shareholders", -282421523, -188281016],
+                ["Net cash flows from financing activities", 2289340385, 1602270238, "t"]
+              ]
+            },
+            {
+              "h": "Reconciliation to cash",
+              "lesson": "fin-cash",
+              "lines": [
+                ["Change in cash and cash equivalents during the year", -641939002, 902196265],
+                ["Foreign currency exchange", -77548855, -184477994],
+                ["Cash and cash equivalents at 1 January", 1811244599, 1093526328],
+                ["Cash and cash equivalents at 31 December", 1091756742, 1811244599, "t"]
+              ]
+            }
+          ]
+        }
+      }
     }
   ],
   "bridge_note": "المراعي بتبدأ من الربح وتضيف الإهلاك والمصروفات اللي مالهاش خروج نقدي، وبعدين تعدل على التغير في رأس المال العامل. الاتصالات بتعرض المقبوض والمدفوع مباشرة، فالجمع بيطلع نفس الصافي من التشغيل بس بطريقة تانية."
