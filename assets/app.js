@@ -619,7 +619,7 @@
   var LEVELS_AR = ['طالب', 'مراجع جديد', 'مراجع خبرة'];
   var selLevel = 'all';
   try { var sl = localStorage.getItem('muraja-level'); if (sl === 'all' || LEVELS_AR.indexOf(sl) >= 0) selLevel = sl; } catch (e) { selLevel = 'all'; }
-  function levelOf(id) {
+  function itemLevel(id) {
     var it = ITEMS[id];
     if (!it) return null;
     if (it.level) return it.level;
@@ -631,7 +631,7 @@
   }
   function levelMatch(id) {
     if (selLevel === 'all') return true;
-    var lv = levelOf(id);
+    var lv = itemLevel(id);
     return !lv || lv === selLevel;
   }
   function levelBar() {
