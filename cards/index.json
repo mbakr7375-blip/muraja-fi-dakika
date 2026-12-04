@@ -8,7 +8,7 @@
       "standard": "ESA 200",
       "title_ar": "الأهداف العامة للمراجع المستقل",
       "file": "cards/esa-200.json",
-      "objective_status": "مقروء من نص القرار (الهدف 11-12)"
+      "objective_status": "مؤكد من نص القرار (الفقرة 11)"
     },
     {
       "standard": "ESA 210",
@@ -20,7 +20,7 @@
       "standard": "ESA 220",
       "title_ar": "مراقبة الجودة لعمليات مراجعة القوائم المالية",
       "file": "cards/esa-220.json",
-      "objective_status": "مقروء من نص القرار (الهدف 6)"
+      "objective_status": "مؤكد من نص القرار (الفقرة 6)"
     },
     {
       "standard": "ESA 230",
@@ -32,7 +32,7 @@
       "standard": "ESA 240",
       "title_ar": "مسؤوليات المراجع المتعلقة بالغش",
       "file": "cards/esa-240.json",
-      "objective_status": "مقروء من نص القرار (الهدف 11)"
+      "objective_status": "مؤكد من نص القرار (الفقرة 11)"
     },
     {
       "standard": "ESA 250",
@@ -60,15 +60,15 @@
     },
     {
       "standard": "ESA 315",
-      "title_ar": "Identifying and Assessing the Risks of Material Misstatement",
+      "title_ar": "تفهم المنشأة وبيئتها وتقييم مخاطر التحريف الهام والمؤثر",
       "file": "cards/esa-315.json",
-      "objective_status": "مؤكد من نص القرار (الهدف 11)"
+      "objective_status": "مؤكد من نص القرار (الفقرة 11)"
     },
     {
       "standard": "ESA 320",
-      "title_ar": "الأهمية النسبية في التخطيط والتنفيذ",
+      "title_ar": "الأهمية النسبية عند تخطيط وتنفيذ المراجعة",
       "file": "cards/esa-320.json",
-      "objective_status": "مقروء من نص القرار (الهدف 8)"
+      "objective_status": "مؤكد من نص القرار (الفقرة 8)"
     },
     {
       "standard": "ESA 330",
@@ -146,7 +146,7 @@
       "standard": "ESA 570",
       "title_ar": "الاستمرارية",
       "file": "cards/esa-570.json",
-      "objective_status": "مقروء من نص القرار (الهدف 9)"
+      "objective_status": "مؤكد من نص القرار (الفقرة 9)"
     },
     {
       "standard": "ESA 580",
@@ -174,21 +174,21 @@
     },
     {
       "standard": "ESA 700",
-      "title_ar": "تكوين الرأي وإعداد تقرير مراقب الحسابات عن القوائم المالية كاملة ذات الأغراض العامة",
+      "title_ar": "تقرير مراقب الحسابات على مجموعة كاملة من القوائم المالية ذات الأغراض العامة",
       "file": "cards/esa-700.json",
-      "objective_status": "الهدف غير متأكد منه"
+      "objective_status": "مؤكد من نص القرار (الفقرة 6)"
     },
     {
       "standard": "ESA 705",
-      "title_ar": "Modifications to the Opinion in the Independent Auditor's Report",
+      "title_ar": "التعديلات على الرأي في تقرير مراقب الحسابات",
       "file": "cards/esa-705.json",
-      "objective_status": "مؤكد من نص القرار (الهدف 4)"
+      "objective_status": "مؤكد من نص القرار (الفقرة 4)"
     },
     {
       "standard": "ESA 706",
-      "title_ar": "Emphasis of Matter and Other Matter Paragraphs",
+      "title_ar": "فقرات توجيه الانتباه وفقرات الأمور الأخرى في تقرير مراقب الحسابات",
       "file": "cards/esa-706.json",
-      "objective_status": "مؤكد من نص القرار (الهدف 6)"
+      "objective_status": "مؤكد من نص القرار (الفقرة 6)"
     },
     {
       "standard": "ESA 710",

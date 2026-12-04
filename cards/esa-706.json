@@ -2,14 +2,14 @@
   "updated": "2026-12-04",
   "standard": "ESA 706",
   "title_en": "Emphasis of Matter and Other Matter Paragraphs",
-  "title_ar": "",
-  "title_ar_status": "غير متحقق",
+  "title_ar": "فقرات توجيه الانتباه وفقرات الأمور الأخرى في تقرير مراقب الحسابات",
+  "title_ar_status": "مؤكد من نص القرار 3725 لسنة 2025",
   "edition": "2025 (قرار رئيس مجلس الوزراء رقم 3725 لسنة 2025)",
-  "effective": "السنوات المالية اللي تبدأ في 1 يناير 2027 أو بعده",
+  "effective": "المراجعات اللي بتخص فترات بتبدأ في 1 يناير 2027 أو بعده (المادة 1)",
   "study_aid_note": "أداة مذاكرة، مش النص الرسمي. الملخص صياغة بكلامنا من هدف المعيار.",
   "objective_en": "After forming the opinion, the auditor draws users' attention, through a clear additional paragraph, to a matter that is properly presented in the financial statements but is fundamental to understanding them (emphasis of matter), or to a matter outside the financial statements that is relevant to understanding the audit or the report (other matter).",
   "objective_ar": "بعد ما يكون الرأي، المراجع بينبه المستخدمين بفقرة إضافية واضحة لأمر معروض بشكل صحيح في القوائم المالية بس مهم جدا لفهمها (فقرة تأكيد)، أو لأمر خارج القوائم المالية وله علاقة بفهم المراجعة أو التقرير (فقرة أمور أخرى).",
-  "objective_status": "مؤكد من نص القرار (الهدف 6)",
+  "objective_status": "مؤكد من نص القرار (الفقرة 6)",
   "key_terms_ar": [
     "فقرة التأكيد: بتلفت النظر لأمر موجود في القوائم المالية وهو مهم لفهمها",
     "فقرة أمور أخرى: بتتكلم عن أمر خارج القوائم المالية ليه صلة بالمراجعة أو التقرير"

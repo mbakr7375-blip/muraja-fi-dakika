@@ -2,14 +2,14 @@
   "updated": "2026-12-04",
   "standard": "ESA 705",
   "title_en": "Modifications to the Opinion in the Independent Auditor's Report",
-  "title_ar": "",
-  "title_ar_status": "غير متحقق",
+  "title_ar": "التعديلات على الرأي في تقرير مراقب الحسابات",
+  "title_ar_status": "مؤكد من نص القرار 3725 لسنة 2025",
   "edition": "2025 (قرار رئيس مجلس الوزراء رقم 3725 لسنة 2025)",
-  "effective": "السنوات المالية اللي تبدأ في 1 يناير 2027 أو بعده",
+  "effective": "المراجعات اللي بتخص فترات بتبدأ في 1 يناير 2027 أو بعده (المادة 1)",
   "study_aid_note": "أداة مذاكرة، مش النص الرسمي. الملخص صياغة بكلامنا من هدف المعيار.",
   "objective_en": "The auditor expresses clearly an appropriately modified opinion when the financial statements as a whole contain a material misstatement, or when the auditor cannot obtain enough audit evidence to conclude that they are free of material misstatement.",
   "objective_ar": "المراجع بيعبر بوضوح عن رأي معدل مناسب لو: القوائم المالية ككل فيها تحريف جوهري، أو لو مقدرش يحصل على أدلة كافية يقول منها إنها خالية من تحريف جوهري.",
-  "objective_status": "مؤكد من نص القرار (الهدف 4)",
+  "objective_status": "مؤكد من نص القرار (الفقرة 4)",
   "key_terms_ar": [
     "الأثر الشامل (pervasive): أثر مش محصور في بند واحد، أو لو محصور بس بيغطي جزء كبير، أو بيخص إفصاحات أساسية لفهم القوائم",
     "الرأي المعدل: رأي متحفظ، أو معارض، أو امتناع عن إبداء الرأي"

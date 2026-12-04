@@ -269,7 +269,7 @@
    "id": "esa-315",
    "type": "card",
    "icon": "📘",
-   "title": "Identifying and Assessing the Risks of Material Misstatement",
+   "title": "تفهم المنشأة وبيئتها وتقييم مخاطر التحريف الهام والمؤثر",
    "standard": "ESA 315",
    "file": "cards/esa-315.json",
    "links": [
@@ -281,7 +281,7 @@
    "id": "esa-320",
    "type": "card",
    "icon": "📘",
-   "title": "الأهمية النسبية في التخطيط والتنفيذ",
+   "title": "الأهمية النسبية عند تخطيط وتنفيذ المراجعة",
    "standard": "ESA 320",
    "file": "cards/esa-320.json",
    "links": [
@@ -459,7 +459,7 @@
    "id": "esa-700",
    "type": "card",
    "icon": "📘",
-   "title": "تكوين الرأي وإعداد تقرير مراقب الحسابات عن القوائم المالية كاملة ذات الأغراض العامة",
+   "title": "تقرير مراقب الحسابات على مجموعة كاملة من القوائم المالية ذات الأغراض العامة",
    "standard": "ESA 700",
    "file": "cards/esa-700.json",
    "links": [
@@ -473,7 +473,7 @@
    "id": "esa-705",
    "type": "card",
    "icon": "📘",
-   "title": "Modifications to the Opinion in the Independent Auditor's Report",
+   "title": "التعديلات على الرأي في تقرير مراقب الحسابات",
    "standard": "ESA 705",
    "file": "cards/esa-705.json",
    "links": [
@@ -486,7 +486,7 @@
    "id": "esa-706",
    "type": "card",
    "icon": "📘",
-   "title": "Emphasis of Matter and Other Matter Paragraphs",
+   "title": "فقرات توجيه الانتباه وفقرات الأمور الأخرى في تقرير مراقب الحسابات",
    "standard": "ESA 706",
    "file": "cards/esa-706.json",
    "links": [

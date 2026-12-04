@@ -2,14 +2,14 @@
   "updated": "2026-12-04",
   "standard": "ESA 320",
   "title_en": "Materiality in Planning and Performing an Audit",
-  "title_ar": "الأهمية النسبية في التخطيط والتنفيذ",
-  "title_ar_status": "عنوان عربي من عندنا، غير متحقق من نص القرار",
+  "title_ar": "الأهمية النسبية عند تخطيط وتنفيذ المراجعة",
+  "title_ar_status": "مؤكد من نص القرار 3725 لسنة 2025",
   "edition": "2025 (قرار رئيس مجلس الوزراء رقم 3725 لسنة 2025)",
-  "effective": "السنوات المالية اللي تبدأ في 1 يناير 2027 أو بعده",
+  "effective": "المراجعات اللي بتخص فترات بتبدأ في 1 يناير 2027 أو بعده (المادة 1)",
   "study_aid_note": "أداة مذاكرة، مش النص الرسمي. الملخص صياغة بكلامنا من هدف المعيار.",
   "objective_en": "The auditor applies materiality properly when planning and performing the audit.",
   "objective_ar": "المراجع بيطبق مفهوم الأهمية النسبية صح في التخطيط وفي تنفيذ المراجعة.",
-  "objective_status": "مقروء من نص القرار (الهدف 8)",
+  "objective_status": "مؤكد من نص القرار (الفقرة 8)",
   "unverified": [
     "المتطلبات الرئيسية من جدول المحتويات، مش متحققة فقرة فقرة",
     "مقارنة بنص ISA الإنجليزي لم تتم"
