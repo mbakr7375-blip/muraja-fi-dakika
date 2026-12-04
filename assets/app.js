@@ -9,7 +9,7 @@
     qz: {}, qx: {}, ch: null, lastRoute: ''
   };
   // XP per action. Each one is given once per item.
-  var XP = { card: 5, reel: 10, diagram: 5, quiz: 10, wrong: 3, challenge: 20 };
+  var XP = { card: 5, reel: 10, diagram: 5, quiz: 10, wrong: 3, challenge: 20, lesson: 10 };
   var LEVELS = [
     { min: 0, name: 'متدرب' },
     { min: 100, name: 'مراجع' },
@@ -91,7 +91,7 @@
     S.done[id] = true;
     var it = ITEMS[id];
     var type = it && it.type;
-    var gain = type === 'reel' ? XP.reel : type === 'diagram' ? XP.diagram : type === 'card' ? XP.card : 0;
+    var gain = type === 'reel' ? XP.reel : type === 'diagram' ? XP.diagram : type === 'card' ? XP.card : type === 'lesson' ? XP.lesson : 0;
     S.xp = (S.xp || 0) + gain;
     touchDay();
     save();
@@ -221,6 +221,7 @@
     window.scrollTo(0, 0);
     clear();
     if (!M) return;
+    if (sec === 'lessons') return renderLessons(arg);
     if (sec === 'cards') return renderDeck(arg);
     if (sec === 'reels') return renderReels(arg);
     if (sec === 'dg') return renderDiagrams(arg);
@@ -237,6 +238,7 @@
     if (it.type === 'card' || it.type === 'quiz') return '#/cards/' + id;
     if (it.type === 'reel') return '#/reels/' + id;
     if (it.type === 'diagram') return '#/dg/' + id;
+    if (it.type === 'lesson') return '#/lessons/' + id;
     return '#/road';
   }
   function titleFor(id) {
@@ -252,6 +254,7 @@
       return it.standard + (t ? ' · ' + t : '');
     }
     if (it.type === 'quiz') return it.quiz.std;
+    if (it.type === 'lesson') return it.standard + ' · ' + it.title;
     return it.title;
   }
   function linkChip(id, cls) {
@@ -458,6 +461,154 @@
       view.appendChild(card);
     });
     view.appendChild(el('p', 'muted', 'المعايير اللي مش في المحطات دي موجودة في الكروت.'));
+  }
+
+
+  // ---------- lessons ----------
+  var FIN_OF = { 'قائمة الدخل': 'fin-income', 'التدفقات النقدية': 'fin-cash', 'الميزانية': 'fin-bs' };
+  function lessonItems() { return M.items.filter(function (it) { return it.type === 'lesson'; }); }
+  function markKind(s) {
+    if (!s) return 'info';
+    if (s.indexOf('غير') >= 0 || s === 'تحقق') return 'flag';
+    if (s.indexOf('مؤكد') >= 0) return 'ok';
+    if (s.indexOf('مقروء') >= 0) return 'info';
+    return 'muted';
+  }
+  function renderLessons(arg) {
+    if (arg) return renderLesson(arg);
+    view.appendChild(el('h2', 'page-title', 'الدروس'));
+    view.appendChild(el('p', 'muted', 'كل معيار ليه درس فيه الهدف، والمتطلبات الأساسية، ومثال على شركة النور، والغلطات الشائعة.'));
+    M.stages.forEach(function (st) {
+      var list = lessonItems().filter(function (it) { return it.stage === st.id; });
+      if (!list.length) return;
+      view.appendChild(el('h3', 'stage-h', st.icon + ' محطة ' + st.n + ': ' + st.title));
+      var wrap = el('div', 'lesson-list');
+      list.forEach(function (it) {
+        var b = el('button', 'lesson-row' + (S.done[it.id] ? ' done' : ''));
+        b.type = 'button';
+        b.appendChild(el('span', 'ic', it.icon));
+        var t = el('span', 'lt');
+        t.appendChild(el('b', '', it.standard));
+        t.appendChild(el('span', 'small', it.title));
+        b.appendChild(t);
+        b.appendChild(el('span', 'small done-tag', S.done[it.id] ? 'اتقرا' : ''));
+        b.addEventListener('click', function () { location.hash = '#/lessons/' + it.id; });
+        wrap.appendChild(b);
+      });
+      view.appendChild(wrap);
+    });
+  }
+  function renderLesson(id) {
+    var it = ITEMS[id];
+    var list = lessonItems();
+    var idx = -1;
+    list.forEach(function (x, i) { if (x.id === id) idx = i; });
+    if (!it || it.type !== 'lesson') {
+      view.appendChild(el('div', 'empty', 'الدرس ده مش موجود.'));
+      return;
+    }
+    var want = location.hash;
+    fetchText(it.file).then(function (t) {
+      if (location.hash !== want) return;
+      draw(JSON.parse(t));
+    }).catch(function () {
+      if (location.hash !== want) return;
+      view.appendChild(el('div', 'empty', 'الدرس ده مش متاح دلوقتي. حاول تاني بعد شوية.'));
+    });
+    function draw(d) {
+      var head = el('div', 'lesson-head');
+      head.appendChild(el('span', 'dk-kind', it.icon + ' ' + (d.kind === 'fundamentals' ? 'أساسيات القوائم' : d.code)));
+      head.appendChild(el('h2', 'page-title', d.title));
+      if (d.en) head.appendChild(el('p', 'small muted', d.en));
+      view.appendChild(head);
+
+      if (d.official_ar !== undefined) {
+        var off = el('p', 'small');
+        if (d.official_status && d.official_status.indexOf('غير') >= 0) {
+          off.appendChild(el('span', 'flag', 'تحقق'));
+          off.appendChild(document.createTextNode(' العنوان العربي الرسمي لسه مش متأكد منه.'));
+        } else {
+          off.appendChild(document.createTextNode('العنوان العربي الرسمي: ' + d.official_ar));
+        }
+        view.appendChild(off);
+      }
+
+      var ob = el('section', 'box lesson-obj');
+      ob.appendChild(el('h3', '', 'الهدف'));
+      ob.appendChild(el('p', '', d.objective || ''));
+      if (d.objective_status) {
+        var ms = el('p', 'small');
+        ms.appendChild(el('span', 'mk mk-' + markKind(d.objective_status), d.objective_status));
+        ob.appendChild(ms);
+      }
+      view.appendChild(ob);
+
+      if (d.requirements && d.requirements.length) {
+        view.appendChild(el('h3', 'sec-h', 'أهم المتطلبات'));
+        var rl = el('ul', 'req-list');
+        d.requirements.forEach(function (r) {
+          var li = el('li');
+          li.appendChild(el('span', 'mk mk-' + markKind(r.s), r.s || ''));
+          li.appendChild(document.createTextNode(' ' + r.t));
+          rl.appendChild(li);
+        });
+        view.appendChild(rl);
+      }
+
+      if (d.example) {
+        view.appendChild(el('h3', 'sec-h', 'مثال: شركة النور للتجارة'));
+        view.appendChild(el('div', 'box example', d.example));
+      }
+
+      if (d.mistakes && d.mistakes.length) {
+        view.appendChild(el('h3', 'sec-h', 'غلطات شائعة'));
+        var ml = el('ul', 'mistake-list');
+        d.mistakes.forEach(function (m) { ml.appendChild(el('li', '', m)); });
+        view.appendChild(ml);
+      }
+
+      var stm = (d.statements || []).filter(function (s) { return s && s.s && s.t; });
+      if (stm.length) {
+        view.appendChild(el('h3', 'sec-h', 'ربطه بالقوائم'));
+        stm.forEach(function (s) {
+          var row = el('div', 'stmt');
+          row.appendChild(el('b', '', s.s));
+          row.appendChild(el('p', 'small', s.t));
+          if (FIN_OF[s.s] && ITEMS[FIN_OF[s.s]]) row.appendChild(linkChip(FIN_OF[s.s]));
+          view.appendChild(row);
+        });
+      }
+
+      if (d.unverified && d.unverified.length) {
+        var uv = el('section', 'box warn-box');
+        uv.appendChild(el('h3', '', 'تحقق قبل ما تعتمد'));
+        var ul = el('ul');
+        d.unverified.forEach(function (u) { ul.appendChild(el('li', 'small', u)); });
+        uv.appendChild(ul);
+        view.appendChild(uv);
+      }
+
+      var rb = relatedBox(it);
+      if (rb) view.appendChild(rb);
+
+      var nav = el('div', 'lesson-nav');
+      var prevIt = list[idx - 1], nextIt = list[idx + 1];
+      var pb = el('button', 'btn', prevIt ? 'الدرس اللي قبله' : '');
+      pb.type = 'button';
+      if (prevIt) pb.addEventListener('click', function () { location.hash = '#/lessons/' + prevIt.id; });
+      else pb.disabled = true;
+      var nb = el('button', 'btn primary', nextIt ? 'الدرس اللي بعده' : '');
+      nb.type = 'button';
+      if (nextIt) nb.addEventListener('click', function () { location.hash = '#/lessons/' + nextIt.id; });
+      else nb.disabled = true;
+      nav.appendChild(pb);
+      nav.appendChild(nb);
+      view.appendChild(nav);
+
+      view.appendChild(el('p', 'small muted note-foot', 'ملخص للمذاكرة، مش النص الرسمي للمعيار. المرجع النهائي هو نص القرار 3725 لسنة 2025. الكلام اللي عليه علامة تحقق راجعه قبل ما تعتمد عليه.'));
+      if (d.source) view.appendChild(el('p', 'small muted', 'المصدر: ' + d.source));
+      markDone(id);
+    }
   }
 
   // ---------- cards deck ----------
