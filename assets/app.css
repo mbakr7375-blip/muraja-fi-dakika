@@ -329,3 +329,8 @@ details.more ul{margin-top:4px}
 .start{border-inline-start:3px solid var(--accent)}
 .start-title{font-size:18px;margin:0 0 4px}
 .start .cont{width:100%;margin-top:10px}
+
+/* footer and licence note */
+.site-foot{margin:24px 12px 4px;padding:14px 4px 6px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.7}
+.site-foot p+p{margin-top:6px}
+.site-foot a{color:var(--accent)}
