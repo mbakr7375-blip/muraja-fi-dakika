@@ -51,7 +51,49 @@ small{font-size:14px}
 .linkhead{font-size:14px;color:var(--muted);font-weight:700;margin-top:12px}
 
 /* roadmap */
-.rm-stage{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start}
+.rm-stage{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:start}
+.rm-stage.done{border-color:var(--accent)}
+.ring{position:relative;width:62px;height:62px}
+.ring svg{width:62px;height:62px;display:block}
+.ring-track{fill:none;stroke:var(--line);stroke-width:5}
+.ring-arc{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.ring-num{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:18px;font-family:var(--font-display);color:var(--ink)}
+
+/* HUD: streak, XP, level */
+.hud{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 4px;margin-top:6px}
+.hud-i{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:14px;font-weight:800;color:var(--ink)}
+.hud-lv{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.hud:empty{display:none}
+
+/* quizzes and challenge */
+.qz{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+.qz-tag{display:inline-block;font-size:14px;font-weight:800;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:2px 10px}
+.qz-q{margin-top:10px}
+.qz-q+.qz-q{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+.qz-text{font-weight:800;font-size:15px}
+.qz-sum{margin-top:12px;background:var(--bg);border-radius:12px;padding:10px 12px}
+.qz-sum .btn{margin-top:8px}
+.challenge{border-color:var(--warn);background:#fffdf6}
+.cont{width:100%}
+.fb[hidden]{display:none}
+.opt:disabled{cursor:default}
+.opt{width:100%}
+
+/* celebration (no sound) and small toast */
+.fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.fx-p{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;opacity:.95;animation:fx-fall 1.8s ease-in forwards}
+@keyframes fx-fall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1}
+  100%{transform:translateY(110vh) rotate(540deg);opacity:0}
+}
+.pop{position:fixed;top:12px;inset-inline:0;margin-inline:auto;width:max-content;max-width:90vw;z-index:60;background:var(--ink);color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px;pointer-events:none;animation:pop-in 1.5s ease forwards}
+@keyframes pop-in{
+  0%{opacity:0;transform:translateY(-8px)}
+  12%{opacity:1;transform:translateY(0)}
+  80%{opacity:1}
+  100%{opacity:0}
+}
+.level-note{margin-top:6px}
 .rm-node{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:800;font-size:18px}
 .rm-stage.done .rm-node{background:var(--info)}
 .rm-stage .out{font-size:15px;color:var(--accent);font-weight:700;margin-top:6px}

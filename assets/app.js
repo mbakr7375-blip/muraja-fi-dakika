@@ -1,9 +1,21 @@
-/* Hub logic: reads content/manifest.json and renders every section from it. */
+/* Hub logic: reads content/manifest.json and renders every section from it.
+   Study aids only: streaks, XP and quizzes are kept on this device (localStorage). */
 (function () {
   'use strict';
 
   var KEY = 'muraja-dakika-v1';
-  var DEFAULTS = { pts: 0, streak: 0, last: '', ans: {}, saved: {}, rev: {}, done: {} };
+  var DEFAULTS = {
+    pts: 0, xp: 0, streak: 0, last: '', ans: {}, saved: {}, rev: {}, done: {},
+    qz: {}, qx: {}, ch: null, lastRoute: ''
+  };
+  // XP per action. Each one is given once per item.
+  var XP = { card: 5, reel: 10, diagram: 5, quiz: 10, wrong: 3, challenge: 20 };
+  var LEVELS = [
+    { min: 0, name: 'متدرب' },
+    { min: 100, name: 'مراجع' },
+    { min: 300, name: 'مراجع أول' }
+  ];
+
   var S = loadState();
   var M = null;          // manifest
   var CARDS = {};        // standard card json by item id
@@ -11,6 +23,8 @@
   var BACK = {};         // reverse links: id -> [ids pointing at it]
   var STAGES = {};
   var GLOSS = null;      // parsed glossary
+  var QZ = {};           // 3-question study quizzes by card id
+  var QBANK = [];        // flat list of quiz questions, used for the daily challenge
   var view = document.getElementById('view');
   var tabs = document.getElementById('tabs');
   var deckIndex = 0;
@@ -20,6 +34,8 @@
   function loadState() {
     var s = {};
     try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { s = {}; }
+    if (!s || typeof s !== 'object') s = {};
+    if ((s.xp === undefined || s.xp === null) && s.pts) s.xp = s.pts;
     for (var k in DEFAULTS) {
       if (s[k] === undefined || s[k] === null) s[k] = JSON.parse(JSON.stringify(DEFAULTS[k]));
     }
@@ -28,16 +44,59 @@
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage may be blocked */ }
   }
+
+  // ---------- days and streak ----------
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function dayKey(d) {
+    d = d || new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function dayNum(key) {
+    var p = key.split('-');
+    return Math.floor(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000);
+  }
   function touchDay() {
-    var today = new Date().toISOString().slice(0, 10);
+    var today = dayKey();
     if (S.last === today) return;
-    var y = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    var y = dayKey(new Date(Date.now() - 86400000));
     S.streak = (S.last === y) ? S.streak + 1 : 1;
     S.last = today;
     save();
   }
+  // The streak only counts if the member was here today or yesterday.
+  function currentStreak() {
+    if (!S.last) return 0;
+    var y = dayKey(new Date(Date.now() - 86400000));
+    return (S.last === dayKey() || S.last === y) ? S.streak : 0;
+  }
+
+  // ---------- XP and levels ----------
+  function levelOf(xp) {
+    var cur = LEVELS[0], next = null;
+    for (var i = 0; i < LEVELS.length; i++) {
+      if (xp >= LEVELS[i].min) cur = LEVELS[i];
+      else { next = LEVELS[i]; break; }
+    }
+    return { name: cur.name, min: cur.min, next: next };
+  }
+  function addXp(n) {
+    S.xp = (S.xp || 0) + n;
+    touchDay();
+    save();
+    updateHud();
+    pop((n >= 0 ? '+' : '') + n + ' نقطة');
+  }
   function markDone(id) {
-    if (!S.done[id]) { S.done[id] = true; touchDay(); save(); }
+    if (S.done[id]) return;
+    S.done[id] = true;
+    var it = ITEMS[id];
+    var type = it && it.type;
+    var gain = type === 'reel' ? XP.reel : type === 'diagram' ? XP.diagram : type === 'card' ? XP.card : 0;
+    S.xp = (S.xp || 0) + gain;
+    touchDay();
+    save();
+    updateHud();
+    if (gain) pop('+' + gain + ' نقطة');
   }
 
   function el(tag, cls, text) {
@@ -55,8 +114,51 @@
     });
   }
 
+  // ---------- celebration (no sound) ----------
+  function reduceMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  function celebrate() {
+    if (reduceMotion()) return;
+    var layer = el('div', 'fx');
+    layer.setAttribute('aria-hidden', 'true');
+    var colors = ['#0f6b5c', '#e3a008', '#2d5b86', '#c2410c', '#7c3aed', '#db2777'];
+    for (var i = 0; i < 36; i++) {
+      var p = el('i', 'fx-p');
+      p.style.left = Math.round(Math.random() * 100) + '%';
+      p.style.background = colors[i % colors.length];
+      p.style.animationDelay = (Math.random() * 0.3).toFixed(2) + 's';
+      p.style.animationDuration = (1.2 + Math.random() * 0.9).toFixed(2) + 's';
+      layer.appendChild(p);
+    }
+    document.body.appendChild(layer);
+    setTimeout(function () { if (layer.parentNode) layer.parentNode.removeChild(layer); }, 2600);
+  }
+  function pop(text) {
+    var p = el('div', 'pop', text);
+    p.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(p);
+    setTimeout(function () { if (p.parentNode) p.parentNode.removeChild(p); }, 1500);
+  }
+
+  // ---------- HUD (streak, XP, level) ----------
+  function updateHud() {
+    var hud = document.getElementById('hud');
+    if (!hud) return;
+    var st = currentStreak();
+    var lv = levelOf(S.xp || 0);
+    hud.textContent = '';
+    hud.appendChild(el('span', 'hud-i', st ? '🔥 ' + st + (st === 1 ? ' يوم متتالي' : ' أيام متتالية') : '🔥 ابدأ السلسلة النهارده'));
+    hud.appendChild(el('span', 'hud-i', '⭐ ' + (S.xp || 0) + ' XP'));
+    hud.appendChild(el('span', 'hud-i hud-lv', lv.name));
+  }
+
   // ---------- data ----------
   function init() {
+    var quizzesP = fetchText('content/quizzes.json').then(function (t) {
+      return JSON.parse(t);
+    }).catch(function () { return { cards: {} }; });
+
     fetchText('content/manifest.json').then(function (t) {
       M = JSON.parse(t);
       M.items.forEach(function (it) { ITEMS[it.id] = it; });
@@ -78,7 +180,14 @@
       });
       return Promise.all(jobs);
     }).then(function () {
+      return quizzesP;
+    }).then(function (qdata) {
+      QZ = (qdata && qdata.cards) || {};
+      Object.keys(QZ).forEach(function (cid) {
+        (QZ[cid] || []).forEach(function (q) { QBANK.push({ cardId: cid, q: q }); });
+      });
       buildTabs();
+      updateHud();
       window.addEventListener('hashchange', route);
       route();
     }).catch(function () {
@@ -149,7 +258,7 @@
     var b = el('button', 'chip ' + (cls || ''));
     b.type = 'button';
     b.textContent = titleFor(id);
-    b.addEventListener('click', function () { location.hash = routeFor(id).replace(/^#/, '#'); });
+    b.addEventListener('click', function () { location.hash = routeFor(id); });
     return b;
   }
   function relatedBox(it) {
@@ -166,20 +275,182 @@
     return wrap;
   }
 
-  // ---------- roadmap ----------
+  // ---------- one question (used by the 3-question quiz and the daily challenge) ----------
+  // q: { q, o: [options], a: index of right option, why }
+  // prev: index picked before (or null). onPick(index, ok) runs once, on the first pick.
+  function buildQuestion(q, prev, onPick) {
+    var picked = (prev === undefined || prev === null) ? null : prev;
+    var wrap = el('div', 'qz-q');
+    wrap.appendChild(el('p', 'qz-text', q.q));
+    var opts = el('div', 'opts');
+    var fb = el('div', 'fb');
+    fb.hidden = true;
+    var bs = [];
+
+    function reveal() {
+      bs.forEach(function (b, i) {
+        b.disabled = true;
+        if (i === q.a) b.classList.add('right');
+        if (i === picked && i !== q.a) b.classList.add('wrong');
+      });
+      var ok = picked === q.a;
+      fb.hidden = false;
+      fb.className = 'fb ' + (ok ? 'ok' : 'no');
+      fb.textContent = ok ? 'صح. ' + q.why : 'لأ. الإجابة الصح: ' + q.o[q.a] + '. ' + q.why;
+    }
+
+    q.o.forEach(function (label, i) {
+      var b = el('button', 'opt', label);
+      b.type = 'button';
+      bs.push(b);
+      b.addEventListener('click', function () {
+        if (picked !== null) return;
+        picked = i;
+        reveal();
+        var ok = i === q.a;
+        if (ok) celebrate();
+        if (onPick) onPick(i, ok);
+      });
+      opts.appendChild(b);
+    });
+    wrap.appendChild(opts);
+    wrap.appendChild(fb);
+    if (picked !== null) reveal();
+    return wrap;
+  }
+
+  // The 3-question study quiz shown under a card.
+  function cardQuiz(cardId) {
+    var qs = QZ[cardId];
+    if (!qs || !qs.length) return null;
+    var st = S.qz[cardId] || (S.qz[cardId] = {});
+    var wrap = el('section', 'qz');
+    wrap.appendChild(el('span', 'qz-tag', '🎯 كويز سريع: 3 أسئلة'));
+    wrap.appendChild(el('p', 'small muted', 'أداة مذاكرة بس، مبنية على الكارت ده نفسه. مش امتحان رسمي.'));
+    var sum = el('div', 'qz-sum');
+    sum.hidden = true;
+
+    function summarize() {
+      var n = 0, right = 0;
+      qs.forEach(function (q, i) {
+        if (st[i] !== undefined && st[i] !== null) {
+          n++;
+          if (st[i] === q.a) right++;
+        }
+      });
+      if (n < qs.length) { sum.hidden = true; return; }
+      sum.hidden = false;
+      sum.textContent = '';
+      sum.appendChild(el('b', '', 'جاوبت ' + right + ' من ' + qs.length + ' صح.'));
+      sum.appendChild(el('p', 'small', right === qs.length
+        ? 'ممتاز، الكارت ده ماشي معاك.'
+        : 'ارجع للكارت وجرب الكويز تاني.'));
+      var again = el('button', 'btn', 'أعد الكويز');
+      again.type = 'button';
+      again.addEventListener('click', function () {
+        delete S.qz[cardId];
+        save();
+        var fresh = cardQuiz(cardId);
+        if (fresh && wrap.parentNode) wrap.parentNode.replaceChild(fresh, wrap);
+      });
+      sum.appendChild(again);
+    }
+
+    qs.forEach(function (q, i) {
+      var key = cardId + '#' + i;
+      wrap.appendChild(buildQuestion(q, st[i], function (idx, ok) {
+        st[i] = idx;
+        if (!S.qx[key]) {
+          S.qx[key] = 1;
+          addXp(ok ? XP.quiz : XP.wrong);
+        } else {
+          save();
+        }
+        summarize();
+      }));
+    });
+    wrap.appendChild(sum);
+    summarize();
+    return wrap;
+  }
+
+  // Daily challenge: one question per day, the same for everyone on that day.
+  function challengeBox() {
+    if (!QBANK.length) return null;
+    var today = dayKey();
+    var pick = QBANK[dayNum(today) % QBANK.length];
+    var box = el('section', 'box challenge');
+    box.appendChild(el('span', 'qz-tag', '🎯 تحدي اليوم'));
+    var done = S.ch && S.ch.d === today;
+    box.appendChild(el('p', 'small muted',
+      'سؤال من ' + (ITEMS[pick.cardId] ? ITEMS[pick.cardId].standard : 'المعايير') +
+      '. الصح بيديك ' + XP.challenge + ' نقطة زيادة.'));
+    box.appendChild(buildQuestion(pick.q, done ? S.ch.i : null, function (idx, ok) {
+      S.ch = { d: today, i: idx, ok: ok };
+      if (ok) addXp(XP.challenge);
+      else { save(); updateHud(); }
+    }));
+    if (done) box.appendChild(el('p', 'small muted', 'جاوبت تحدي النهارده. ارجع بكرة لسؤال جديد.'));
+    return box;
+  }
+
+  // "Continue where you stopped" button, if there is a last place.
+  function continueButton() {
+    if (!S.lastRoute || S.lastRoute === '#/road') return null;
+    var b = el('button', 'btn primary cont', '▶ كمّل من آخر مكان وقفت فيه');
+    b.type = 'button';
+    b.addEventListener('click', function () { location.hash = S.lastRoute; });
+    return b;
+  }
+
+  // Progress ring with the stage number in the middle.
+  function ringFor(pct, label) {
+    var NS = 'http://www.w3.org/2000/svg';
+    var wrap = el('div', 'ring');
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 56 56');
+    svg.setAttribute('aria-hidden', 'true');
+    var track = document.createElementNS(NS, 'circle');
+    track.setAttribute('cx', '28'); track.setAttribute('cy', '28'); track.setAttribute('r', '23');
+    track.setAttribute('class', 'ring-track');
+    var arc = document.createElementNS(NS, 'circle');
+    arc.setAttribute('cx', '28'); arc.setAttribute('cy', '28'); arc.setAttribute('r', '23');
+    arc.setAttribute('class', 'ring-arc');
+    var C = 2 * Math.PI * 23;
+    arc.setAttribute('stroke-dasharray', C.toFixed(2));
+    arc.setAttribute('stroke-dashoffset', (C * (1 - pct / 100)).toFixed(2));
+    arc.setAttribute('transform', 'rotate(-90 28 28)');
+    svg.appendChild(track);
+    svg.appendChild(arc);
+    wrap.appendChild(svg);
+    wrap.appendChild(el('span', 'ring-num', label));
+    return wrap;
+  }
+
+  // ---------- roadmap (home) ----------
   function renderRoad() {
+    var cont = continueButton();
+    if (cont) {
+      var row0 = el('div', 'btn-row');
+      row0.appendChild(cont);
+      view.appendChild(row0);
+    }
+    var ch = challengeBox();
+    if (ch) view.appendChild(ch);
+
     view.appendChild(el('h2', 'page-title', 'الطريق من أول الشغل للتقرير'));
-    view.appendChild(el('p', 'muted', 'ست محطات بالترتيب. اضغط على أي حاجة تحت المحطة عشان تفتحها.'));
+    view.appendChild(el('p', 'muted', 'ست محطات بالترتيب. الدايرة بتقول قد إيه شفت في كل محطة. اضغط على أي حاجة تحت المحطة عشان تفتحها.'));
     M.stages.forEach(function (st) {
       var seen = 0;
       st.links.forEach(function (id) { if (S.done[id]) seen++; });
+      var pct = st.links.length ? Math.round(seen / st.links.length * 100) : 0;
       var card = el('div', 'rm-stage' + (seen && seen === st.links.length ? ' done' : ''));
-      card.appendChild(el('div', 'rm-node', String(st.n)));
+      card.appendChild(ringFor(pct, String(st.n)));
       var body = el('div');
       body.appendChild(el('h3', '', st.icon + ' ' + st.title));
       body.appendChild(el('p', '', st.desc));
       body.appendChild(el('p', 'out', 'الناتج: ' + st.out));
-      body.appendChild(el('p', 'prog', 'شفت ' + seen + ' من ' + st.links.length + ' حاجة هنا'));
+      body.appendChild(el('p', 'prog', 'شفت ' + seen + ' من ' + st.links.length + ' حاجة هنا (' + pct + '%)'));
       var list = el('div', 'list');
       st.links.forEach(function (id) { list.appendChild(linkChip(id, ITEMS[id] && ITEMS[id].type === 'card' ? 'std' : '')); });
       body.appendChild(list);
@@ -199,6 +470,8 @@
     if (arg && deckIds.indexOf(arg) >= 0) deckIndex = deckIds.indexOf(arg);
     if (deckIndex >= deckIds.length) deckIndex = 0;
     var it = ITEMS[deckIds[deckIndex]];
+    S.lastRoute = '#/cards/' + it.id;
+    save();
 
     var count = el('div', 'dk-count');
     count.appendChild(el('span', '', 'الكارت ' + (deckIndex + 1) + ' من ' + deckIds.length));
@@ -267,10 +540,10 @@
         box.appendChild(el('p', 'muted', 'الكارت ده مش متاح دلوقتي.'));
       } else {
         if (c.title_ar_status && c.title_ar_status.indexOf('غير') >= 0) {
-          box.appendChild(el('p', '', 'العنوان بالإنجليزي: ' + (c.title_en || '')));
-          box.appendChild(el('p', 'small', ''));
-          box.lastChild.appendChild(el('span', 'flag', 'تحقق'));
-          box.lastChild.appendChild(document.createTextNode(' العنوان العربي لسه مش متأكد منه.'));
+          var ft = el('p', 'small');
+          ft.appendChild(el('span', 'flag', 'تحقق'));
+          ft.appendChild(document.createTextNode(' العنوان العربي لسه مش متأكد منه.'));
+          box.appendChild(ft);
         }
         var obj = el('p', '', c.objective_ar || '');
         box.appendChild(el('p', 'linkhead', 'الهدف من المعيار'));
@@ -296,6 +569,8 @@
           box.appendChild(d);
         }
       }
+      var qb = cardQuiz(it.id);
+      if (qb) box.appendChild(qb);
     } else {
       var q = it.quiz;
       box.appendChild(el('h2', '', it.standard));
@@ -319,8 +594,8 @@
           if (S.ans[it.id]) return;
           var ok = i === q.q.ans;
           S.ans[it.id] = { i: i, ok: ok };
-          if (ok) S.pts += 10;
-          touchDay(); save();
+          addXp(ok ? XP.quiz : XP.wrong);
+          if (ok) celebrate();
           showAnswer(opts, q, i);
         });
         opts.appendChild(b);
@@ -401,6 +676,8 @@
         if (!rec) return;
         if (en.isIntersecting && en.intersectionRatio >= 0.6) {
           playSafe(rec.v);
+          S.lastRoute = '#/reels/' + rec.id;
+          save();
         } else {
           rec.v.pause();
         }
@@ -459,6 +736,8 @@
     }
     var it = ITEMS[arg];
     if (!it || it.type !== 'diagram') { view.appendChild(el('div', 'empty', 'الرسمة دي مش موجودة.')); return; }
+    S.lastRoute = '#/dg/' + it.id;
+    save();
     var back = el('button', 'btn', '← كل الرسومات'); back.type = 'button';
     back.addEventListener('click', function () { location.hash = '#/dg'; });
     view.appendChild(back);
@@ -539,17 +818,34 @@
     function count(list) { return list.filter(function (id) { return S.done[id]; }).length; }
     var right = quizIds.filter(function (id) { return S.ans[id] && S.ans[id].ok; }).length;
     var answered = quizIds.filter(function (id) { return S.ans[id]; }).length;
+    var qAnswered = Object.keys(S.qx || {}).length;
 
     view.appendChild(el('h2', 'page-title', 'تقدمي'));
     view.appendChild(el('p', 'muted', 'التقدم بيتحفظ على الجهاز ده بس.'));
+
+    var lv = levelOf(S.xp || 0);
+    var lvBox = el('div', 'box');
+    lvBox.appendChild(el('h3', '', 'مستواك: ' + lv.name));
+    var fillPct = lv.next ? Math.round((S.xp - lv.min) / (lv.next.min - lv.min) * 100) : 100;
+    lvBox.appendChild(el('p', 'small muted', lv.next
+      ? 'باقي ' + (lv.next.min - S.xp) + ' نقطة لمستوى ' + lv.next.name + '.'
+      : 'وصلت لأعلى مستوى. برافو.'));
+    var lvBar = el('div', 'pbar');
+    var lvFill = el('i');
+    lvFill.style.width = fillPct + '%';
+    lvBar.appendChild(lvFill);
+    lvBox.appendChild(lvBar);
+    view.appendChild(lvBox);
+
     var stats = el('div', 'stats');
     [
       [count(ids) + ' / ' + ids.length, 'كروت وأسئلة شفتها'],
       [right + ' / ' + quizIds.length, 'أسئلة جاوبت صح'],
       [count(reelIds) + ' / ' + reelIds.length, 'ريلز خلصتها'],
       [count(dgIds) + ' / ' + dgIds.length, 'رسومات شفتها'],
-      [String(S.pts), 'نقط'],
-      [String(S.streak), 'أيام متتالية'],
+      [String(S.xp || 0), 'نقط خبرة (XP)'],
+      [String(currentStreak()), 'أيام متتالية'],
+      [String(qAnswered), 'أسئلة الكويز اللي جاوبتها'],
     ].forEach(function (s) {
       var b = el('div', 'stat');
       b.appendChild(el('b', '', s[0]));
@@ -564,7 +860,8 @@
     bar.appendChild(fill);
     view.appendChild(bar);
     view.appendChild(el('p', 'small muted', 'نسبة اللي شفته: ' + pct + '%'));
-    view.appendChild(el('p', 'small muted', 'جاوبت على ' + answered + ' سؤال من ' + quizIds.length + '.'));
+    view.appendChild(el('p', 'small muted', 'جاوبت على ' + answered + ' سؤال من ' + quizIds.length + ' في الكروت ذات السؤال الواحد.'));
+    view.appendChild(el('p', 'small muted', 'النقط: كارت بخمسة، ريل بعشرة، سؤال صح بعشرة، وسؤال غلط بتلاتة.'));
 
     var rowb = el('div', 'btn-row');
     var reset = el('button', 'btn', 'امسح التقدم');
@@ -573,6 +870,7 @@
       if (!confirm('متأكد إنك عايز تمسح التقدم كله؟')) return;
       S = JSON.parse(JSON.stringify(DEFAULTS));
       save();
+      updateHud();
       route();
     });
     rowb.appendChild(reset);
