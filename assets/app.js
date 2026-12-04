@@ -589,6 +589,35 @@
     return { seen: seen, pct: st.links.length ? Math.round(seen / st.links.length * 100) : 0 };
   }
   var selStage = null;
+  // ---------- latest updates (from content/changelog.json) ----------
+  function updatesBox() {
+    var box = el('section', 'box updates');
+    box.appendChild(iconHead('h3', 'clock', 'آخر التحديثات', ''));
+    var list = el('div', 'upd-list');
+    box.appendChild(list);
+    fetchText('content/changelog.json').then(function (t) {
+      var entries = (JSON.parse(t).entries || []);
+      if (!entries.length) { list.appendChild(el('p', 'small muted', 'مفيش تحديثات لسه.')); return; }
+      var count = 0;
+      entries.forEach(function (en) {
+        (en.items || []).forEach(function (txt) {
+          if (count >= 5) return;
+          count++;
+          var row = el('div', 'upd-row');
+          row.appendChild(el('span', 'small muted upd-date', en.date));
+          row.appendChild(el('p', 'small', txt));
+          list.appendChild(row);
+        });
+      });
+      if (count >= 5) {
+        var more = el('a', 'small upd-more', 'كل التحديثات في CHANGELOG');
+        more.href = REPO_URL + '/blob/main/CHANGELOG.md';
+        more.target = '_blank'; more.rel = 'noopener';
+        box.appendChild(more);
+      }
+    }).catch(function () { list.appendChild(el('p', 'small muted', 'التحديثات مش متاحة دلوقتي.')); });
+    return box;
+  }
   function renderRoad() {
     view.appendChild(startCard());
     var ch = challengeBox();
@@ -661,6 +690,7 @@
     view.appendChild(detail);
     renderRoadDetail();
     view.appendChild(el('p', 'muted small', 'المعايير اللي مش في المحطات دي موجودة في الكروت والمكتبة.'));
+    view.appendChild(updatesBox());
     function markSel() {
       var nodes = document.querySelectorAll('.node');
       Array.prototype.forEach.call(nodes, function (x, j) { x.classList.toggle('sel', M.stages[j].id === selStage); });

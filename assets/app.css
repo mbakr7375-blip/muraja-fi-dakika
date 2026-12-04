@@ -351,3 +351,11 @@ details.more ul{margin-top:4px}
 .trust-date{font-size:13px}
 .trust-src{margin-top:4px;color:var(--muted);font-size:13.5px;line-height:1.6}
 .trust-src a{color:var(--accent);font-weight:700}
+
+/* latest updates */
+.updates{margin:18px 12px 0}
+.updates h3{margin-bottom:6px}
+.upd-row{padding:8px 0;border-top:1px solid var(--line)}
+.upd-row p{margin-top:2px}
+.upd-date{font-size:13px}
+.upd-more{display:inline-block;margin-top:8px;color:var(--accent);font-weight:700}
