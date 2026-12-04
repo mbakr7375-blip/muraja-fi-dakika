@@ -264,6 +264,7 @@
     if (!M) return;
     if (sec === 'lessons') return renderLessons(arg);
     if (sec === 'lib') return renderLib();
+    if (sec === 'real') return renderReal();
     if (sec === 'cards') return renderDeck(arg);
     if (sec === 'reels') return renderReels(arg);
     if (sec === 'dg') return renderDiagrams(arg);
@@ -652,6 +653,7 @@
       ['reels', 'ريلز قصيرة', M.items.filter(function (x) { return x.type === 'reel'; }).length + ' ريل', '#/reels'],
       ['dg', 'رسومات توضيحية', M.items.filter(function (x) { return x.type === 'diagram'; }).length + ' رسم', '#/dg'],
       ['gloss', 'المصطلحات', 'قاموس عربي إنجليزي', '#/gloss'],
+      ['real', 'قوائم حقيقية', 'شركتين منشورتين', '#/real'],
     ].forEach(function (c) {
       var sec = M.sections.filter(function (s2) { return s2.id === c[0]; })[0];
       var b = el('button', 'lib-card');
@@ -780,6 +782,12 @@
         });
       }
 
+      if (REAL_KIND[id]) {
+        var realBox = el('div', 'real-in-lesson');
+        view.appendChild(realBox);
+        realInLesson(realBox, id);
+      }
+
       if (d.unverified && d.unverified.length) {
         var uv = el('section', 'box warn-box');
         uv.appendChild(el('h3', '', 'تحقق قبل ما تعتمد'));
@@ -810,6 +818,143 @@
       if (d.source) view.appendChild(el('p', 'small muted', 'المصدر: ' + d.source));
       markDone(id);
     }
+  }
+
+  // ---------- real published statements ----------
+  var REAL = null;
+  var REAL_KIND = { 'fin-income': 'pl', 'fin-bs': 'sofp', 'fin-cash': 'cf', 'fin-bridge': 'cf' };
+  function loadReal() {
+    if (REAL) return Promise.resolve(REAL);
+    return fetchText('content/real-statements.json').then(function (t) { REAL = JSON.parse(t); return REAL; });
+  }
+  function fmtNum(n) {
+    if (n === null || n === undefined) return '';
+    if (n === 0) return '–';
+    var s = Math.abs(n).toLocaleString('en-US');
+    return n < 0 ? '(' + s + ')' : s;
+  }
+  function realTable(company, kind, lessonFilter) {
+    var st = company.statements[kind];
+    if (!st) return null;
+    var groups = st.groups.filter(function (g) { return !lessonFilter || g.lesson === lessonFilter; });
+    if (!groups.length) return null;
+    var wrap = el('div', 'real-stmt');
+    wrap.appendChild(el('h4', 'real-title', st.title + ' · ' + st.title_en));
+    var tbl = el('table', 'real-table');
+    var thead = el('thead');
+    var hr = el('tr');
+    hr.appendChild(el('th', '', 'البند (زي ما هو في التقرير)'));
+    hr.appendChild(el('th', 'num', company.cols[0]));
+    hr.appendChild(el('th', 'num', company.cols[1]));
+    thead.appendChild(hr);
+    tbl.appendChild(thead);
+    var tb = el('tbody');
+    groups.forEach(function (g) {
+      if (g.h) {
+        var gr = el('tr', 'real-gh');
+        var gc = el('td', '');
+        gc.colSpan = 3;
+        gc.appendChild(el('span', '', g.h));
+        if (ITEMS[g.lesson]) {
+          var lk = el('a', 'real-lk', 'شرح القسم');
+          lk.href = '#/lessons/' + g.lesson;
+          gc.appendChild(document.createTextNode(' '));
+          gc.appendChild(lk);
+        }
+        gr.appendChild(gc);
+        tb.appendChild(gr);
+      }
+      g.lines.forEach(function (ln) {
+        var tr = el('tr', ln[3] === 't' ? 'real-tot' : '');
+        var lc = el('td', '');
+        if (ITEMS[g.lesson]) {
+          var a = el('a', 'real-line', ln[0]);
+          a.href = '#/lessons/' + g.lesson;
+          lc.appendChild(a);
+        } else {
+          lc.textContent = ln[0];
+        }
+        tr.appendChild(lc);
+        tr.appendChild(el('td', 'num', fmtNum(ln[1])));
+        tr.appendChild(el('td', 'num', fmtNum(ln[2])));
+        tb.appendChild(tr);
+      });
+    });
+    tbl.appendChild(tb);
+    wrap.appendChild(el('div', 'real-scroll')).appendChild(tbl);
+    return wrap;
+  }
+  function companyHead(c) {
+    var box = el('section', 'box real-co');
+    box.appendChild(el('h3', 'real-co-name', c.name));
+    box.appendChild(el('p', 'small muted', c.name_en + ' · ' + c.listing));
+    var dl = el('dl', 'real-meta');
+    [['التقرير', c.report], ['الصفحات', c.pages], ['الوحدة', c.unit]].forEach(function (r) {
+      dl.appendChild(el('dt', '', r[0]));
+      dl.appendChild(el('dd', '', r[1]));
+    });
+    box.appendChild(dl);
+    var src = el('p', 'small');
+    var a = el('a', '', c.source_label);
+    a.href = c.source;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    src.appendChild(document.createTextNode('المصدر: '));
+    src.appendChild(a);
+    box.appendChild(src);
+    var hl = el('ul', 'real-honesty');
+    c.honesty.forEach(function (h) { hl.appendChild(el('li', 'small', h)); });
+    box.appendChild(hl);
+    return box;
+  }
+  function renderReal() {
+    view.appendChild(iconHead('h2', '🏛️', 'قوائم حقيقية', 'page-title'));
+    view.appendChild(el('p', 'muted', 'قوائم منشورة من شركات مدرجة، معروضة بنفس ترتيب السطور والعناوين اللي بتظهر في التقرير. كل سطر بيوصل لدرس بيشرحه.'));
+    loadReal().then(function (R) {
+      var note = el('section', 'box note-box');
+      note.appendChild(el('p', 'small', R.notice));
+      view.appendChild(note);
+      R.companies.forEach(function (c) {
+        view.appendChild(companyHead(c));
+        Object.keys(c.statements).forEach(function (k) {
+          var t = realTable(c, k, null);
+          if (t) view.appendChild(t);
+        });
+      });
+      var bn = el('section', 'box');
+      bn.appendChild(el('h3', '', 'الربح والنقدية'));
+      bn.appendChild(el('p', 'small', R.bridge_note));
+      view.appendChild(bn);
+      view.appendChild(el('p', 'small muted note-foot', 'الأرقام للمذاكرة من تقارير منشورة، ومش النص الرسمي. المرجع هو التقرير الأصلي اللي فيه الروابط.'));
+    }).catch(function () {
+      view.appendChild(el('div', 'empty', 'القوائم دي مش متاحة دلوقتي. حاول تاني بعد شوية.'));
+    });
+  }
+  function realInLesson(box, lessonId) {
+    var kind = REAL_KIND[lessonId];
+    if (!kind) return;
+    var want = location.hash;
+    loadReal().then(function (R) {
+      if (location.hash !== want) return;
+      box.appendChild(el('h3', 'sec-h', 'أرقام حقيقية من قوائم منشورة'));
+      box.appendChild(el('p', 'small muted', 'دي نفس السطور من التقرير المنشور، عشان تشوف الشكل اللي بتظهر بيه في الواقع. الأرقام بالألف.'));
+      var only = lessonId === 'fin-bridge' ? 'fin-bridge' : (lessonId === 'fin-cash' ? 'fin-cash' : null);
+      R.companies.forEach(function (c) {
+        var t = realTable(c, kind, only);
+        if (!t) return;
+        var h = el('p', 'small');
+        h.appendChild(el('b', '', c.name + ' · ' + c.report));
+        box.appendChild(h);
+        box.appendChild(t);
+        var a = el('a', 'small', 'المصدر: ' + c.source_label);
+        a.href = c.source;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        box.appendChild(el('p', 'small')).appendChild(a);
+      });
+      if (lessonId === 'fin-bridge') box.appendChild(el('p', 'small muted', R.bridge_note));
+      if (lessonId === 'fin-bridge') box.appendChild(el('p', 'small muted', 'الاتصالات بتعرض التشغيل بالطريقة المباشرة، فمفيش فيها تسوية من الربح.'));
+    });
   }
 
   // ---------- cards deck ----------

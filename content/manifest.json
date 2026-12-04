@@ -15,6 +15,12 @@
    "route": "#/lessons"
   },
   {
+   "id": "real",
+   "icon": "🏛️",
+   "label": "قوائم حقيقية",
+   "route": "#/real"
+  },
+  {
    "id": "cards",
    "icon": "🃏",
    "label": "الكروت",
