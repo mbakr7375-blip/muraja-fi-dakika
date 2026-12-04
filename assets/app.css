@@ -359,3 +359,11 @@ details.more ul{margin-top:4px}
 .upd-row p{margin-top:2px}
 .upd-date{font-size:13px}
 .upd-more{display:inline-block;margin-top:8px;color:var(--accent);font-weight:700}
+
+/* AR | EN toggle */
+.lang-btn{position:absolute;inset-inline-start:12px;top:12px;height:40px;min-width:40px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:14px;direction:ltr;display:inline-flex;align-items:center;gap:2px}
+.lang-btn b{font-weight:700}
+.lang-btn.on .l-en,.lang-btn:not(.on) .l-ar{color:var(--accent)}
+.en-term{display:none;direction:ltr;text-align:start;color:var(--muted);font-weight:400;font-size:14px;line-height:1.5;margin-top:2px}
+html.show-en .en-term{display:block}
+html.show-en span.en-term.small{font-size:14px}

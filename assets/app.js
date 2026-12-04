@@ -248,6 +248,31 @@
     if (t) return t;
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
+  // ---------- AR | EN toggle: shows the English term beside the Arabic one ----------
+  function paintLang(on) {
+    document.documentElement.classList.toggle('show-en', on);
+    var btn = document.getElementById('lang');
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? 'إخفاء الإنجليزي' : 'إظهار الإنجليزي بجانب العربي');
+    btn.classList.toggle('on', on);
+  }
+  function bindLang() {
+    var btn = document.getElementById('lang');
+    if (!btn) return;
+    var on = false;
+    try { on = localStorage.getItem('muraja-en') === '1'; } catch (e) { on = false; }
+    paintLang(on);
+    btn.addEventListener('click', function () {
+      on = !document.documentElement.classList.contains('show-en');
+      paintLang(on);
+      try { localStorage.setItem('muraja-en', on ? '1' : '0'); } catch (e) { /* private mode: keep it for this visit */ }
+    });
+  }
+  function enLine(tag, cls, text) {
+    if (!text) return null;
+    return el(tag, 'en-term ' + (cls || ''), text);
+  }
   function bindTheme() {
     var btn = document.getElementById('theme');
     if (!btn) return;
@@ -272,6 +297,7 @@
 
   function init() {
     bindTheme();
+    bindLang();
     setupNet();
     registerSW();
     var quizzesP = fetchText('content/quizzes.json').then(function (t) {
@@ -848,7 +874,8 @@
       var head = el('div', 'lesson-head');
       head.appendChild(iconHead('span', it.icon, d.kind === 'fundamentals' ? 'أساسيات القوائم' : d.code, 'dk-kind'));
       head.appendChild(el('h2', 'page-title', d.title));
-      if (d.en) head.appendChild(el('p', 'small muted', d.en));
+      var enHead = enLine('p', 'small muted', d.en || d.title_en);
+      if (enHead) head.appendChild(enHead);
       view.appendChild(head);
       view.appendChild(lessonTrust(d));
 
@@ -1162,6 +1189,8 @@
     if (it.type === 'card') {
       var c = CARDS[it.id];
       box.appendChild(el('h2', '', shortTitle(it)));
+      var cEn = CARDS[it.id] && enLine('span', 'small', CARDS[it.id].title_en);
+      if (cEn) box.appendChild(cEn);
       if (!c) {
         box.appendChild(el('p', 'muted', 'الكارت ده مش متاح دلوقتي.'));
       } else {

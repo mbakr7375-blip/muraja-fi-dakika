@@ -3,6 +3,7 @@
  "id": "fin-bs",
  "code": "القوائم المالية",
  "title": "الميزانية: صورة الشركة في يوم معين",
+ "title_en": "Statement of financial position",
  "stage": "s1",
  "kind": "fundamentals",
  "objective": "تفهم إن الميزانية بتقول اللي الشركة عندها (أصول) واللي عليها (التزامات وحقوق ملكية) في تاريخ واحد.",
