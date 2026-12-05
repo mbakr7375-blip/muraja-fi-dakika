@@ -296,12 +296,21 @@ details.more ul{margin-top:4px}
 .real-stmt{margin-top:14px}
 .real-title{font-family:var(--font-display);font-size:1rem;margin:0 0 6px}
 .real-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-.real-table{width:100%;min-width:300px;border-collapse:collapse;font-size:14px;line-height:1.6}
+.real-table{width:100%;min-width:420px;border-collapse:collapse;font-size:14px;line-height:1.6}
 .real-table th,.real-table td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .real-table th{font-weight:700;color:var(--muted);background:var(--bg);font-size:13px;text-align:start}
 .real-table th.num,.real-table td.num{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
 .real-table td.num{direction:ltr}
 .real-table td.num{width:1%}
+.real-table th.num{white-space:normal}
+.real-table caption{caption-side:top;text-align:start;font-weight:700;color:var(--muted);font-size:13px;padding:8px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.real-table th:first-child,.real-table td:first-child{position:sticky;inset-inline-start:0;background:var(--surface);z-index:1;min-width:150px}
+.real-table thead th:first-child{background:var(--bg)}
+.real-company{margin-top:8px}
+.real-explain{margin-top:14px}
+.real-ex-h{font-family:var(--font-display);font-size:1.05rem;margin:0 0 6px}
+.real-ex-sub{font-size:14px;margin:12px 0 0;color:var(--muted)}
+.real-explain .example{margin-top:8px}
 .real-gh td{font-weight:800;color:var(--ink);background:var(--surface);padding-top:12px;border-bottom:1px solid var(--line)}
 .real-gh .real-lk{font-weight:700;font-size:13px;margin-inline-start:8px;white-space:nowrap}
 .real-tot td{font-weight:800;border-top:1px solid var(--muted)}
@@ -311,6 +320,7 @@ details.more ul{margin-top:4px}
 .real-lk:hover,.real-lk:focus{text-decoration:underline}
 .real-tot .real-line{font-weight:800}
 @media (prefers-reduced-motion: reduce){ .real-gh,.real-tot{transition:none} }
+.real-table .real-gh td{color:var(--ink)}
 
 /* Offline indicator and install card */
 .net-pill{display:inline-block;margin:8px 0 0;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:var(--accent-soft);color:var(--accent)}

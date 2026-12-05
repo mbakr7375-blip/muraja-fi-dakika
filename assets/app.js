@@ -1023,9 +1023,21 @@
   // ---------- real published statements ----------
   var REAL = null;
   var REAL_KIND = { 'fin-income': 'pl', 'fin-bs': 'sofp', 'fin-cash': 'cf', 'fin-bridge': 'cf' };
+  var REAL_ORDER = ['pl', 'sofp', 'cf'];
+  var REAL_LESSONS = { pl: ['fin-income'], sofp: ['fin-bs'], cf: ['fin-bridge', 'fin-cash'] };
+  var LESSON_DATA = {};
   function loadReal() {
     if (REAL) return Promise.resolve(REAL);
     return fetchText('content/real-statements.json').then(function (t) { REAL = JSON.parse(t); return REAL; });
+  }
+  function loadLessonData(id) {
+    if (!LESSON_DATA[id]) {
+      LESSON_DATA[id] = Promise.resolve().then(function () {
+        if (!ITEMS[id]) throw new Error('no lesson ' + id);
+        return fetchText(ITEMS[id].file);
+      }).then(function (t) { return JSON.parse(t); });
+    }
+    return LESSON_DATA[id];
   }
   function fmtNum(n) {
     if (n === null || n === undefined) return '';
@@ -1033,6 +1045,7 @@
     var s = Math.abs(n).toLocaleString('en-US');
     return n < 0 ? '(' + s + ')' : s;
   }
+  // One statement, laid out like the published report: unit on top, years side by side, subtotals bold.
   function realTable(company, kind, lessonFilter) {
     var st = company.statements[kind];
     if (!st) return null;
@@ -1041,9 +1054,10 @@
     var wrap = el('div', 'real-stmt');
     wrap.appendChild(el('h4', 'real-title', st.title + ' · ' + st.title_en));
     var tbl = el('table', 'real-table');
+    tbl.appendChild(el('caption', '', company.unit));
     var thead = el('thead');
     var hr = el('tr');
-    hr.appendChild(el('th', '', 'البند (زي ما هو في التقرير)'));
+    hr.appendChild(el('th', '', 'البند'));
     hr.appendChild(el('th', 'num', company.cols[0]));
     hr.appendChild(el('th', 'num', company.cols[1]));
     thead.appendChild(hr);
@@ -1052,29 +1066,14 @@
     groups.forEach(function (g) {
       if (g.h) {
         var gr = el('tr', 'real-gh');
-        var gc = el('td', '');
+        var gc = el('td', '', g.h);
         gc.colSpan = 3;
-        gc.appendChild(el('span', '', g.h));
-        if (ITEMS[g.lesson]) {
-          var lk = el('a', 'real-lk', 'شرح القسم');
-          lk.href = '#/lessons/' + g.lesson;
-          gc.appendChild(document.createTextNode(' '));
-          gc.appendChild(lk);
-        }
         gr.appendChild(gc);
         tb.appendChild(gr);
       }
       g.lines.forEach(function (ln) {
         var tr = el('tr', ln[3] === 't' ? 'real-tot' : '');
-        var lc = el('td', '');
-        if (ITEMS[g.lesson]) {
-          var a = el('a', 'real-line', ln[0]);
-          a.href = '#/lessons/' + g.lesson;
-          lc.appendChild(a);
-        } else {
-          lc.textContent = ln[0];
-        }
-        tr.appendChild(lc);
+        tr.appendChild(el('td', '', ln[0]));
         tr.appendChild(el('td', 'num', fmtNum(ln[1])));
         tr.appendChild(el('td', 'num', fmtNum(ln[2])));
         tb.appendChild(tr);
@@ -1107,20 +1106,71 @@
     box.appendChild(hl);
     return box;
   }
+  // The study explanation for one lesson, shown under a company's statements (same wording as the lesson page).
+  function explainBox(id) {
+    var box = el('section', 'box real-explain');
+    var head = el('h4', 'real-ex-h', 'الشرح');
+    box.appendChild(head);
+    var want = location.hash;
+    loadLessonData(id).then(function (d) {
+      if (location.hash !== want) return;
+      head.textContent = d.title;
+      box.appendChild(el('p', '', d.objective || ''));
+      if (d.requirements && d.requirements.length) {
+        var rl = el('ul', 'req-list');
+        d.requirements.forEach(function (r) {
+          var li = el('li');
+          li.appendChild(el('span', 'mk mk-' + markKind(r.s), r.s || ''));
+          li.appendChild(document.createTextNode(' ' + r.t));
+          rl.appendChild(li);
+        });
+        box.appendChild(rl);
+      }
+      if (d.example) box.appendChild(el('div', 'example', d.example));
+      if (d.mistakes && d.mistakes.length) {
+        box.appendChild(el('h5', 'real-ex-sub', 'غلطات شائعة'));
+        var ml = el('ul', 'mistake-list');
+        d.mistakes.forEach(function (m) { ml.appendChild(el('li', '', m)); });
+        box.appendChild(ml);
+      }
+      if (d.unverified && d.unverified.length) {
+        var uv = el('div', 'warn-box');
+        uv.appendChild(el('h5', 'real-ex-sub', 'تحقق قبل ما تعتمد'));
+        var ul = el('ul');
+        d.unverified.forEach(function (u) { ul.appendChild(el('li', 'small', u)); });
+        uv.appendChild(ul);
+        box.appendChild(uv);
+      }
+    }).catch(function () {
+      if (location.hash !== want) return;
+      box.appendChild(el('p', 'small muted', 'الشرح ده مش متاح دلوقتي.'));
+    });
+    return box;
+  }
+  // One company: its header, its statements in report order, then the explanations that apply.
+  function companyBlock(c) {
+    var wrap = el('div', 'real-company');
+    wrap.appendChild(companyHead(c));
+    REAL_ORDER.forEach(function (k) {
+      var t = realTable(c, k, null);
+      if (t) wrap.appendChild(t);
+    });
+    var ids = [];
+    REAL_ORDER.forEach(function (k) {
+      if (c.statements[k]) REAL_LESSONS[k].forEach(function (id) { ids.push(id); });
+    });
+    if (ids.length) wrap.appendChild(el('h3', 'sec-h', 'الشرح بتاع القوائم دي'));
+    ids.forEach(function (id) { wrap.appendChild(explainBox(id)); });
+    return wrap;
+  }
   function renderReal() {
     view.appendChild(iconHead('h2', '🏛️', 'قوائم حقيقية', 'page-title'));
-    view.appendChild(el('p', 'muted', 'قوائم منشورة من شركات مدرجة، معروضة بنفس ترتيب السطور والعناوين اللي بتظهر في التقرير. كل سطر بيوصل لدرس بيشرحه.'));
+    view.appendChild(el('p', 'muted', 'قوائم منشورة من شركات مدرجة، معروضة بنفس ترتيب السطور والعناوين اللي بتظهر في التقرير. كل شركة لوحدها: قوائمها، وبعدها الشرح بتاعها.'));
     loadReal().then(function (R) {
       var note = el('section', 'box note-box');
       note.appendChild(el('p', 'small', R.notice));
       view.appendChild(note);
-      R.companies.forEach(function (c) {
-        view.appendChild(companyHead(c));
-        Object.keys(c.statements).forEach(function (k) {
-          var t = realTable(c, k, null);
-          if (t) view.appendChild(t);
-        });
-      });
+      R.companies.forEach(function (c) { view.appendChild(companyBlock(c)); });
       var bn = el('section', 'box');
       bn.appendChild(el('h3', '', 'الربح والنقدية'));
       bn.appendChild(el('p', 'small', R.bridge_note));
