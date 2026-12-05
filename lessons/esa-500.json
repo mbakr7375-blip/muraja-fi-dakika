@@ -26,6 +26,13 @@
   }
  ],
  "example": "في النور، رصيد العملاء 1,200,000. المراجع بيتحقق منه بخطاب مصادقة مباشر من العملاء (دليل خارجي)، وبيقارن بالفواتير والتحصيل بعد نهاية السنة (دليل داخلي). دليل من جهة مستقلة بيكون أقوى.",
+ "figures": [
+  {
+   "id": "esa-500-fig-1",
+   "label": "رسمة: الدليل من جهة مستقلة أقوى، ولازم يكون كافي ومناسب",
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 262'><rect class='lf-acc' x='16' y='18' width='160' height='112' rx='12'/><text class='lf-t' x='96' y='58' text-anchor='middle'>من جهة مستقلة</text><text class='lf-s' x='96' y='84' text-anchor='middle'>خطاب مصادقة من العميل</text><text class='lf-t lf-pos' x='96' y='116' text-anchor='middle'>أقوى</text><rect class='lf-warn' x='184' y='18' width='160' height='112' rx='12'/><text class='lf-t' x='264' y='58' text-anchor='middle'>من داخل الإدارة</text><text class='lf-s' x='264' y='84' text-anchor='middle'>ملف إكسل من الدفاتر</text><text class='lf-t lf-neg' x='264' y='116' text-anchor='middle'>أضعف</text><rect class='lf-box' x='16' y='150' width='328' height='98' rx='12'/><text class='lf-t' x='180' y='180' text-anchor='middle'>الدليل لازم يكون</text><text class='lf-s' x='180' y='206' text-anchor='middle'>كافي: الكمية تكفي</text><text class='lf-s' x='180' y='226' text-anchor='middle'>مناسب: الجودة مناسبة</text></svg>"
+  }
+ ],
  "mistakes": [
   "تعتمد على دليل واحد بس.",
   "تستخدم كلام الإدارة وحده كأنه دليل مستقل."

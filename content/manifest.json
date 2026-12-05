@@ -87,6 +87,7 @@
    "desc": "نتفق على الإطار اللي القوائم معدة بيه، ونخطط الشغل ونحدد الفريق.",
    "out": "تكليف مقبول وخطة مراجعة",
    "links": [
+    "lesson-audit-stages",
     "lesson-esa-200",
     "lesson-esa-210",
     "lesson-esa-220",
@@ -976,6 +977,21 @@
     "fin-income",
     "fin-cash",
     "fin-bs"
+   ]
+  },
+  {
+   "id": "lesson-audit-stages",
+   "type": "lesson",
+   "level": "طالب",
+   "icon": "🧭",
+   "title": "مراحل المراجعة: من القبول لحد التقرير",
+   "standard": "مراحل المراجعة",
+   "file": "lessons/audit-stages.json",
+   "stage": "s2",
+   "links": [
+    "lesson-esa-200",
+    "lesson-esa-315",
+    "lesson-esa-700"
    ]
   },
   {

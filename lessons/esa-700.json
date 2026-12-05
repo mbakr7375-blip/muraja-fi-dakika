@@ -34,6 +34,13 @@
   }
  ],
  "example": "تقرير النور: بعد ما المراجع يكوّن رأيه، بيتكتب التقرير بالرأي، وأساس الرأي، ومسؤوليات الإدارة والمراجع. ده ترتيب عام للشرح، والمسميات الرسمية لازم تتأكد من نص المعيار نفسه، لأن النص مقروء جزئياً.",
+ "figures": [
+  {
+   "id": "esa-700-fig-1",
+   "label": "رسمة: أجزاء التقرير بالترتيب العام للشرح",
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 326'><rect class='lf-box' x='50' y='12' width='260' height='282' rx='12'/><text class='lf-t' x='180' y='42' text-anchor='middle'>تقرير المراجع</text><rect class='lf-acc' x='68' y='58' width='224' height='46' rx='8'/><text class='lf-t' x='180' y='86' text-anchor='middle'>الرأي</text><rect class='lf-info' x='68' y='116' width='224' height='46' rx='8'/><text class='lf-t' x='180' y='144' text-anchor='middle'>أساس الرأي</text><rect class='lf-box' x='68' y='174' width='224' height='46' rx='8'/><text class='lf-t' x='180' y='202' text-anchor='middle'>مسؤوليات الإدارة</text><rect class='lf-box' x='68' y='232' width='224' height='46' rx='8'/><text class='lf-t' x='180' y='260' text-anchor='middle'>مسؤوليات المراجع</text><text class='lf-s' x='180' y='318' text-anchor='middle'>ترتيب عام للشرح، مش نص المعيار</text></svg>"
+  }
+ ],
  "mistakes": [
   "تفتكر إن الرأي النظيف معناه إن كل حاجة تمام. الرأي بيقول إن القوائم معروضة صح في كل جوانبها الجوهرية.",
   "تخلط بين الرأي المعدل وفقرة التأكيد (ESA 706). الاتنين مختلفين."

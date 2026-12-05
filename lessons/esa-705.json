@@ -26,6 +26,13 @@
   }
  ],
  "example": "في النور، المخزون فيه تحريف 80,000، وده أكبر من الأهمية النسبية، ومحصور في بند واحد. المراجع ممكن يعمل رأي متحفظ. لو التحريف بيأثر على القوائم كلها (زي إن الإيرادات كلها مضخمة)، ممكن يبقى رأي معارض. لو مقدرش يحصل على أدلة كافية عن أهم بند، ممكن يمتنع عن إبداء الرأي. ده شرح تعليمي، والقرار النهائي حسب شروط المعيار.",
+ "figures": [
+  {
+   "id": "esa-705-fig-1",
+   "label": "رسمة: نوع الرأي المعدّل حسب المشكلة وأثرها",
+   "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 282'><text class='lf-s' x='174' y='40' text-anchor='middle'>فيه غلط جوهري</text><text class='lf-s' x='66' y='40' text-anchor='middle'>أدلة مش كفاية</text><rect class='lf-info' x='124' y='52' width='100' height='80' rx='10'/><text class='lf-t' x='174' y='97' text-anchor='middle'>متحفظ</text><rect class='lf-info' x='16' y='52' width='100' height='80' rx='10'/><text class='lf-t' x='66' y='97' text-anchor='middle'>متحفظ</text><rect class='lf-warn' x='124' y='140' width='100' height='80' rx='10'/><text class='lf-t' x='174' y='185' text-anchor='middle'>معارض</text><rect class='lf-warn' x='16' y='140' width='100' height='80' rx='10'/><text class='lf-t' x='66' y='177' text-anchor='middle'>امتناع عن</text><text class='lf-t' x='66' y='197' text-anchor='middle'>إبداء الرأي</text><text class='lf-t' x='289' y='88' text-anchor='middle'>أثر محصور</text><text class='lf-s' x='289' y='108' text-anchor='middle'>في بند واحد</text><text class='lf-t' x='289' y='176' text-anchor='middle'>أثر شامل</text><text class='lf-s' x='289' y='196' text-anchor='middle'>بيمس القوائم كلها</text><rect class='lf-acc' x='16' y='238' width='328' height='32' rx='8'/><text class='lf-t' x='180' y='259' text-anchor='middle'>لو القوائم سليمة: رأي غير معدّل</text></svg>"
+  }
+ ],
  "mistakes": [
   "تفتكر إن أي تحريف يعمل رأي معارض. المعارض بيكون لما الأثر شامل.",
   "تخلط بين الرأي المتحفظ والامتناع. الامتناع بيكون لما المراجع ماقدرش يحصل على أدلة كافية."
