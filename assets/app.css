@@ -203,6 +203,28 @@ details.more ul{margin-top:4px}
 .req-list,.mistake-list{padding-inline-start:20px;margin:6px 0 0;display:grid;gap:8px}
 .req-list li,.mistake-list li{font-size:15px}
 .example{font-size:15px;line-height:1.8}
+/* lesson drawings (lf-*): static SVG, colours follow the theme variables */
+.lesson-fig svg .lf-t{font-size:14px;font-weight:700;fill:var(--ink)}
+.lesson-fig svg .lf-s{font-size:12.5px;fill:var(--muted)}
+.lesson-fig svg .lf-s2{font-size:12.5px}
+.lesson-fig svg .lf-sm{font-size:12.5px;font-weight:700}
+.lesson-fig svg .lf-v{font-size:14px;font-weight:700;fill:var(--ink);direction:ltr;unicode-bidi:isolate}
+.lesson-fig svg .lf-v2{font-size:17px}
+.lesson-fig svg .lf-pos{fill:var(--accent)}
+.lesson-fig svg .lf-neg{fill:var(--bad)}
+.lesson-fig svg .lf-eq{font-size:26px;font-weight:700;fill:var(--muted)}
+.lesson-fig svg .lf-box{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.lesson-fig svg .lf-acc{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.lesson-fig svg .lf-info{fill:var(--info-soft);stroke:var(--info);stroke-width:1.5}
+.lesson-fig svg .lf-warn{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.5}
+.lesson-fig svg .lf-fin{fill:var(--accent);stroke:none}
+.lesson-fig svg .lf-line{fill:none;stroke:var(--muted);stroke-width:2}
+.lesson-fig svg .lf-head{fill:var(--muted)}
+.lesson-fig svg .lf-bar-in{fill:var(--info);stroke:none}
+.lesson-fig svg .lf-bar-cost{fill:var(--coral);stroke:none}
+.lesson-fig svg .lf-bar-sub{fill:var(--accent);stroke:none}
+.lesson-fig svg .lf-bar-fin{fill:var(--gold);stroke:none}
+.lesson-fig svg .lf-on{fill:var(--surface)}
 .stmt{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
 .stmt p{margin-top:4px}
 .stmt .chip{margin-top:6px}

@@ -26,6 +26,13 @@
   }
  ],
  "example": "نفس شركة النور سنة 2026: التشغيلية +900,000 (تحصيل من العملاء أكبر من الدفعات للموردين والموظفين). الاستثمارية -300,000 (شراء معدات). التمويلية -200,000 (سداد قرض 150,000 وتوزيعات 50,000). الصافي = 900,000 - 300,000 - 200,000 = +400,000. النقدية تزيد 400,000 في السنة.",
+ "figures": [
+  {
+   "id": "fin-cash-fig-1",
+   "label": "رسمة: التشغيل والاستثمار والتمويل بيجمعوا صافي التغير في النقدية",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 260\"><rect class=\"lf-box\" x=\"248\" y=\"18\" width=\"104\" height=\"92\" rx=\"12\"/><text class=\"lf-s\" x=\"300\" y=\"44\" text-anchor=\"middle\">التدفقات</text><text class=\"lf-t\" x=\"300\" y=\"64\" text-anchor=\"middle\">التشغيلية</text><text class=\"lf-v lf-pos\" x=\"300\" y=\"94\" text-anchor=\"middle\">+900,000</text><line class=\"lf-line\" x1=\"300\" y1=\"110\" x2=\"300\" y2=\"158\"/><polygon class=\"lf-head\" points=\"294,158 306,158 300,168\"/><rect class=\"lf-box\" x=\"128\" y=\"18\" width=\"104\" height=\"92\" rx=\"12\"/><text class=\"lf-s\" x=\"180\" y=\"44\" text-anchor=\"middle\">التدفقات</text><text class=\"lf-t\" x=\"180\" y=\"64\" text-anchor=\"middle\">الاستثمارية</text><text class=\"lf-v lf-neg\" x=\"180\" y=\"94\" text-anchor=\"middle\">-300,000</text><line class=\"lf-line\" x1=\"180\" y1=\"110\" x2=\"180\" y2=\"158\"/><polygon class=\"lf-head\" points=\"174,158 186,158 180,168\"/><rect class=\"lf-box\" x=\"8\" y=\"18\" width=\"104\" height=\"92\" rx=\"12\"/><text class=\"lf-s\" x=\"60\" y=\"44\" text-anchor=\"middle\">التدفقات</text><text class=\"lf-t\" x=\"60\" y=\"64\" text-anchor=\"middle\">التمويلية</text><text class=\"lf-v lf-neg\" x=\"60\" y=\"94\" text-anchor=\"middle\">-200,000</text><line class=\"lf-line\" x1=\"60\" y1=\"110\" x2=\"60\" y2=\"158\"/><polygon class=\"lf-head\" points=\"54,158 66,158 60,168\"/><rect class=\"lf-fin\" x=\"40\" y=\"168\" width=\"280\" height=\"76\" rx=\"14\"/><text class=\"lf-on\" x=\"180\" y=\"198\" text-anchor=\"middle\">صافي التغير في النقدية</text><text class=\"lf-on lf-v\" x=\"180\" y=\"228\" text-anchor=\"middle\">+400,000</text></svg>"
+  }
+ ],
  "mistakes": [
   "افتراض إن الربح الكبير معناه فلوس كتير. ممكن شركة تربح وتفضل بدون فلوس لو العملاء متأخرين في الدفع.",
   "تحسب شراء المعدات ضمن التشغيلية. هي استثمارية.",

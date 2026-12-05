@@ -4,7 +4,7 @@
    - Reels (.mp4) are NOT cached by default. They are saved only when the member
      taps "حمّل للأوفلاين" on a reel (the page writes them into REELS_CACHE).
    - To ship new content: bump SHELL_VERSION so installed phones fetch the new files. */
-var SHELL_VERSION = 'v13';
+var SHELL_VERSION = 'v14';
 var SHELL_CACHE = 'muraja-shell-' + SHELL_VERSION;
 var REELS_CACHE = 'muraja-reels-v1';
 var KEEP = [SHELL_CACHE, REELS_CACHE];

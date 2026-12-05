@@ -106,6 +106,33 @@
     if (text !== undefined && text !== null) n.textContent = text;
     return n;
   }
+  // ---------- lesson drawings: inline SVG from lesson JSON, tag/attr whitelist, no innerHTML ----------
+  var FIG_TAGS = { svg: 1, g: 1, rect: 1, text: 1, tspan: 1, line: 1, path: 1, circle: 1, polygon: 1 };
+  var FIG_ATTRS = { viewBox: 1, x: 1, y: 1, width: 1, height: 1, rx: 1, ry: 1, cx: 1, cy: 1, r: 1, x1: 1, y1: 1, x2: 1, y2: 1, d: 1, points: 1, 'class': 1, 'text-anchor': 1, role: 1, 'aria-hidden': 1, 'aria-label': 1, xmlns: 1, preserveAspectRatio: 1 };
+  function cleanSvg(node) {
+    Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+      if (c.nodeType === 3) return;
+      if (c.nodeType !== 1 || !FIG_TAGS[c.localName]) { node.removeChild(c); return; }
+      Array.prototype.slice.call(c.attributes).forEach(function (a) {
+        if (!FIG_ATTRS[a.name]) c.removeAttribute(a.name);
+      });
+      cleanSvg(c);
+    });
+  }
+  function lessonFigure(f) {
+    if (!f || typeof f.svg !== 'string') return null;
+    var doc = new DOMParser().parseFromString(f.svg, 'image/svg+xml');
+    if (doc.getElementsByTagName('parsererror').length) return null;
+    var root = doc.documentElement;
+    if (!root || root.localName !== 'svg') return null;
+    cleanSvg(root);
+    var svg = document.importNode(root, true);
+    svg.setAttribute('role', 'img');
+    if (f.label) svg.setAttribute('aria-label', f.label);
+    var box = el('div', 'fig lesson-fig');
+    box.appendChild(svg);
+    return box;
+  }
   function iconHead(tag, icon, text, cls) {
     var e = el(tag, cls || '');
     if (icon) HubIcons.put(e, icon);
@@ -960,6 +987,10 @@
       if (d.example) {
         view.appendChild(el('h3', 'sec-h', 'مثال: شركة النور للتجارة'));
         view.appendChild(el('div', 'box example', d.example));
+      }
+
+      if (d.figures && d.figures.length) {
+        d.figures.forEach(function (f) { var fg = lessonFigure(f); if (fg) view.appendChild(fg); });
       }
 
       if (d.mistakes && d.mistakes.length) {

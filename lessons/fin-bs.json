@@ -26,6 +26,13 @@
   }
  ],
  "example": "ميزانية النور في 31 ديسمبر 2026: نقدية 600,000، عملاء 1,200,000، مخزون 1,500,000، معدات بعد الإهلاك 2,000,000. الأصول الإجمالية 5,300,000. موردين 900,000، قرض بنكي 1,000,000، فيكون الإجمالي 1,900,000. حقوق الملكية 3,400,000 (رأس مال 2,000,000 + أرباح محتجزة 1,400,000). 1,900,000 + 3,400,000 = 5,300,000، والميزانية متوازنة.",
+ "figures": [
+  {
+   "id": "fin-bs-fig-1",
+   "label": "رسمة: الأصول تساوي الالتزامات مضاف لها حقوق الملكية",
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 284\"><rect class=\"lf-fin\" x=\"196\" y=\"40\" width=\"152\" height=\"200\" rx=\"14\"/><text class=\"lf-on\" x=\"272\" y=\"72\" text-anchor=\"middle\">الأصول</text><text class=\"lf-on lf-s2\" x=\"272\" y=\"94\" text-anchor=\"middle\">متداولة وغير متداولة</text><text class=\"lf-on lf-v2\" x=\"272\" y=\"134\" text-anchor=\"middle\">5,300,000</text><rect class=\"lf-info\" x=\"12\" y=\"40\" width=\"156\" height=\"68\" rx=\"12\"/><text class=\"lf-t\" x=\"90\" y=\"66\" text-anchor=\"middle\">الالتزامات</text><text class=\"lf-v\" x=\"90\" y=\"94\" text-anchor=\"middle\">1,900,000</text><rect class=\"lf-warn\" x=\"12\" y=\"116\" width=\"156\" height=\"124\" rx=\"12\"/><text class=\"lf-t\" x=\"90\" y=\"156\" text-anchor=\"middle\">حقوق الملكية</text><text class=\"lf-s\" x=\"90\" y=\"178\" text-anchor=\"middle\">رأس المال والأرباح</text><text class=\"lf-v\" x=\"90\" y=\"212\" text-anchor=\"middle\">3,400,000</text><text class=\"lf-eq\" x=\"182\" y=\"154\" text-anchor=\"middle\">=</text><text class=\"lf-s\" x=\"180\" y=\"270\" text-anchor=\"middle\">الأصول = الالتزامات + حقوق الملكية</text></svg>"
+  }
+ ],
  "mistakes": [
   "تعتبر الميزانية بتقيس قيمة السوق للشركة. هي بتسجل بالتكلفة غالباً، مع خصم الإهلاك.",
   "تنسى إن الميزانية لازم تتوازن. لو مش متوازنة يبقى فيه خطأ في القيد.",
